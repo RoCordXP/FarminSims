@@ -1,0 +1,9 @@
+name: FarmingLib
+version: '${project.version}'
+main: com.farminglib.FarmingLib
+api-version: '1.21'
+folia-supported: true
+load: POSTWORLD
+author: FarmingSimulator Team
+description: Shared infrastructure — Folia-safe scheduling, async chunk arrival, self-cancelling task loops. Required by FarmingSimulator.
+website: https://github.com/farmingsimulator
