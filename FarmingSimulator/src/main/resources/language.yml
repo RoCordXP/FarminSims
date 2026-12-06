@@ -1,0 +1,1114 @@
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  FarmingSimulator — Language File (Kyori MiniMessage format)       ┃
+# ┃                                                                    ┃
+# ┃  Every chat message, actionbar, title, item name and lore lives    ┃
+# ┃  here. Placeholders look like <this> and MUST stay plain ASCII.    ┃
+# ┃                                                                    ┃
+# ┃  The default text uses a small-caps display font (ᴀʙᴄᴅᴇ…) purely   ┃
+# ┃  for style. Nothing in the plugin parses it, so you may replace    ┃
+# ┃  any line with ordinary lowercase letters and it keeps working.    ┃
+# ┃  Only never touch what sits inside <angle brackets> or after a &.  ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+prefix: "<dark_gray>[<gradient:#8CEE4F:#F7CE46>FᴀʀᴍɪɴɢSɪᴍᴜʟᴀᴛᴏʀ</gradient><dark_gray>] <gray>»</gray> "
+
+# ─────────────────────────── General ───────────────────────────
+messages:
+  no-permission: "<prefix><red>Yᴏᴜ ᴀʀᴇ ᴍɪѕѕɪɴɢ ᴛʜᴇ <white><permission></white> ᴘᴇʀᴍɪѕѕɪᴏɴ.</red>"
+  player-only: "<prefix><red>Oɴʟʏ ɪɴ-ɢᴀᴍᴇ ꜰᴀʀᴍᴇʀѕ ᴄᴀɴ ʀᴜɴ ᴛʜɪѕ ᴄᴏᴍᴍᴀɴᴅ.</red>"
+  unknown-subcommand: "<prefix><red>Uɴᴋɴᴏᴡɴ ѕᴜʙ-ᴄᴏᴍᴍᴀɴᴅ <white><arg></white>. Tʀʏ <yellow>/farm help</yellow>.</red>"
+  usage: "<prefix><yellow>Uѕᴀɢᴇ: <white><usage></white></yellow>"
+  reload-done: "<prefix><green>Cᴏɴꜰɪɢᴜʀᴀᴛɪᴏɴ ᴀɴᴅ ʟᴀɴɢᴜᴀɢᴇ ʀᴇʟᴏᴀᴅᴇᴅ ѕᴜᴄᴄᴇѕѕꜰᴜʟʟʏ.</green>"
+  data-saved: "<prefix><green>Aʟʟ ꜰᴀʀᴍ ᴅᴀᴛᴀ ʜᴀѕ ʙᴇᴇɴ ꜰʟᴜѕʜᴇᴅ ᴛᴏ <white>data.json</white>.</green>"
+
+# ─────────────────────────── Help menu ───────────────────────────
+help:
+  header: "<gradient:#8CEE4F:#F7CE46>━━━━━━━━━ FᴀʀᴍɪɴɢSɪᴍᴜʟᴀᴛᴏʀ ━━━━━━━━━</gradient>"
+  footer: "<dark_gray>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</dark_gray>"
+  lines:
+    - "<yellow>/farmwand</yellow> <dark_gray>-</dark_gray> <gray>Rᴇᴄᴇɪᴠᴇ ᴛʜᴇ ʀᴇɢɪᴏɴ ѕᴇʟᴇᴄᴛɪᴏɴ ᴡᴀɴᴅ.</gray>"
+    - "<yellow>/farm create <name> <crop></yellow> <dark_gray>-</dark_gray> <gray>Bɪɴᴅ ѕᴇʟᴇᴄᴛᴇᴅ ѕᴏɪʟ ɪɴᴛᴏ ᴀ ѕᴍᴀʀᴛ ꜰᴀʀᴍ.</gray>"
+    - "<yellow>/farmblock <crop></yellow> <dark_gray>-</dark_gray> <gray>Gᴇᴛ ᴀ ѕɪɴɢʟᴇ ѕᴍᴀʀᴛ ꜰᴀʀᴍ ʙʟᴏᴄᴋ.</gray>"
+    - "<yellow>/farmblocksafe <crop></yellow> <dark_gray>-</dark_gray> <gray>Gᴇᴛ ᴘᴇᴀᴄᴇ ѕᴏɪʟ (ɴᴏ PᴠP).</gray>"
+    - "<yellow>/unbreak <world> <on/off></yellow> <dark_gray>-</dark_gray> <gray>Lᴏᴄᴋ ʙᴜɪʟᴅɪɴɢ ɪɴ ᴀ ᴡᴏʀʟᴅ.</gray>"
+    - "<yellow>/weaponskill add <skill></yellow> <dark_gray>-</dark_gray> <gray>Fᴏʀɢᴇ ᴀ ʟᴇɢᴇɴᴅᴀʀʏ ѕᴋɪʟʟ.</gray>"
+    - "<yellow>/cooldown [player]</yellow> <dark_gray>-</dark_gray> <gray>Cʟᴇᴀʀ ѕᴋɪʟʟ ᴄᴏᴏʟᴅᴏᴡɴѕ.</gray>"
+    - "<yellow>/farmweather start <type></yellow> <dark_gray>-</dark_gray> <gray>Sᴜᴍᴍᴏɴ ᴀ ᴡᴇᴀᴛʜᴇʀ ꜰʀᴏɴᴛ.</gray>"
+    - "<yellow>/chestwand <tier></yellow> <dark_gray>-</dark_gray> <gray>Mᴀʀᴋ ᴀ ᴄʜᴇѕᴛ ʟᴀɴᴅɪɴɢ ᴘᴀᴅ.</gray>"
+    - "<yellow>/chestdropstart</yellow> <dark_gray>-</dark_gray> <gray>Fɪʀᴇ ᴛʜᴇ ѕᴜᴘᴘʟʏ ᴅʀᴏᴘ ɴᴏᴡ.</gray>"
+    - "<yellow>/chestdropend</yellow> <dark_gray>-</dark_gray> <gray>Eɴᴅ ᴛʜᴇ ᴅʀᴏᴘ ᴇᴠᴇɴᴛ.</gray>"
+    - "<yellow>/chestdrop delete <id></yellow> <dark_gray>-</dark_gray> <gray>Dᴇʟᴇᴛᴇ ᴀ ᴄʜᴇѕᴛ ᴘᴀᴅ.</gray>"
+    - "<yellow>/farmlb spawn [id]</yellow> <dark_gray>-</dark_gray> <gray>Sᴘᴀᴡɴ ᴀɴ ᴀɴɪᴍᴀᴛᴇᴅ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ.</gray>"
+    - "<yellow>/farmtune <crop> <level> ...</yellow> <dark_gray>-</dark_gray> <gray>Tᴜɴᴇ ᴍᴀɴʏ ᴄʀᴏᴘѕ ᴏɴᴛᴏ ᴏɴᴇ ʜᴏᴇ.</gray>"
+    - "<yellow>/farmtune clear</yellow> <dark_gray>-</dark_gray> <gray>Sᴛʀɪᴘ ᴇᴠᴇʀʏ ʙɪɴᴅɪɴɢ ꜰʀᴏᴍ ᴛʜᴇ ʜᴏᴇ.</gray>"
+    - "<yellow>/farm list</yellow> <dark_gray>-</dark_gray> <gray>Lɪѕᴛ ᴇᴠᴇʀʏ ʀᴇɢɪѕᴛᴇʀᴇᴅ ꜰᴀʀᴍ ʀᴇɢɪᴏɴ.</gray>"
+    - "<yellow>/farm info <name></yellow> <dark_gray>-</dark_gray> <gray>Iɴѕᴘᴇᴄᴛ ᴀ ꜰᴀʀᴍ ʀᴇɢɪᴏɴ.</gray>"
+    - "<yellow>/farm delete <name></yellow> <dark_gray>-</dark_gray> <gray>Rᴇᴍᴏᴠᴇ ᴀ ꜰᴀʀᴍ ʀᴇɢɪᴏɴ.</gray>"
+    - "<yellow>/daily</yellow> <dark_gray>-</dark_gray> <gray>Cʟᴀɪᴍ ᴛᴏᴅᴀʏ'ѕ ɢɪꜰᴛ.</gray>"
+    - "<yellow>/sell</yellow> <dark_gray>-</dark_gray> <gray>Oᴘᴇɴ ᴛʜᴇ ᴄʀᴏᴘ ᴍᴀʀᴋᴇᴛ.</gray>"
+    - "<yellow>/farmeregg <lv></yellow> <dark_gray>-</dark_gray> <gray>Gᴇᴛ ᴀ ᴡᴀʀᴅᴇɴ ᴇɢɢ.</gray>"
+    - "<yellow>/farmerspawnset <lv></yellow> <dark_gray>-</dark_gray> <gray>Sᴇᴛ ᴀ ᴘᴀᴛʀᴏʟ ᴘᴏѕᴛ.</gray>"
+    - "<yellow>/skills</yellow> <dark_gray>-</dark_gray> <gray>Oᴘᴇɴ ᴛʜᴇ Fᴀʀᴍ Cᴏɪɴ ѕᴋɪʟʟ ᴛʀᴇᴇ.</gray>"
+    - "<yellow>/farmcoin balance</yellow> <dark_gray>-</dark_gray> <gray>Cʜᴇᴄᴋ ʏᴏᴜʀ ᴄᴏɪɴ ᴘᴏᴜᴄʜ.</gray>"
+    - "<yellow>/farmcoin give <player> <n></yellow> <dark_gray>-</dark_gray> <gray>Mɪɴᴛ ᴄᴏɪɴѕ.</gray>"
+    - "<yellow>/farm reload</yellow> <dark_gray>-</dark_gray> <gray>Rᴇʟᴏᴀᴅ ᴄᴏɴꜰɪɢ ᴀɴᴅ ʟᴀɴɢᴜᴀɢᴇ.</gray>"
+
+# ─────────────────────────── Selection wand ───────────────────────────
+wand:
+  given: "<prefix><green>Tʜᴇ <gold>Sᴇʟᴇᴄᴛɪᴏɴ Wᴀɴᴅ</gold> ѕᴘᴀʀᴋʟᴇѕ ɪɴᴛᴏ ʏᴏᴜʀ ʜᴀɴᴅ. Lᴇꜰᴛ-ᴄʟɪᴄᴋ ѕᴇᴛѕ Pᴏѕ1, ʀɪɢʜᴛ-ᴄʟɪᴄᴋ ѕᴇᴛѕ Pᴏѕ2.</green>"
+  pos1: "<prefix><green>Pᴏѕ1 ᴀɴᴄʜᴏʀᴇᴅ ᴀᴛ <white><x>, <y>, <z></white>.</green>"
+  pos2: "<prefix><green>Pᴏѕ2 ᴀɴᴄʜᴏʀᴇᴅ ᴀᴛ <white><x>, <y>, <z></white>.</green>"
+  missing-selection: "<prefix><red>Yᴏᴜ ᴍᴜѕᴛ ѕᴇʟᴇᴄᴛ ʙᴏᴛʜ ᴄᴏʀɴᴇʀѕ ᴡɪᴛʜ ᴛʜᴇ ᴡᴀɴᴅ ꜰɪʀѕᴛ. Tʀʏ <yellow>/farmwand</yellow>.</red>"
+  world-mismatch: "<prefix><red>Bᴏᴛʜ ᴄᴏʀɴᴇʀѕ ᴍᴜѕᴛ ʙᴇ ɪɴ ᴛʜᴇ ѕᴀᴍᴇ ᴡᴏʀʟᴅ.</red>"
+
+# ─────────────────────────── Regions ───────────────────────────
+region:
+  scanning: "<prefix><gray>Sᴄᴀɴɴɪɴɢ ᴛʜᴇ ѕᴇʟᴇᴄᴛɪᴏɴ ꜰᴏʀ ꜰᴇʀᴛɪʟᴇ ѕᴏɪʟ...</gray>"
+  created: "<prefix><green>Rᴇɢɪᴏɴ <gold><name></gold> ᴇѕᴛᴀʙʟɪѕʜᴇᴅ ᴡɪᴛʜ <white><count></white> ѕᴍᴀʀᴛ ѕᴏɪʟ ʙʟᴏᴄᴋѕ ʙᴏᴜɴᴅ ᴛᴏ <white><crop></white>, ʙᴜʀѕᴛɪɴɢ ʀɪᴘᴇ ɪɴ 2 ѕᴇᴄᴏɴᴅѕ!</green>"
+  created-skipped: "<prefix><yellow><skipped> ѕᴏɪʟ ʙʟᴏᴄᴋ(ѕ) ᴡᴇʀᴇ ᴀʟʀᴇᴀᴅʏ ᴍᴀɴᴀɢᴇᴅ ᴀɴᴅ ᴋᴇᴘᴛ ᴛʜᴇɪʀ ᴏʀɪɢɪɴᴀʟ ʙɪɴᴅɪɴɢ.</yellow>"
+  no-farmland: "<prefix><red>Nᴏ <white><soil></white> ᴡᴀѕ ꜰᴏᴜɴᴅ ɪɴѕɪᴅᴇ ᴛʜᴇ ѕᴇʟᴇᴄᴛɪᴏɴ. Pʟᴀᴄᴇ ѕᴏᴍᴇ ꜰɪʀѕᴛ!</red>"
+  too-large: "<prefix><red>Tʜᴀᴛ ѕᴇʟᴇᴄᴛɪᴏɴ ʜᴏʟᴅѕ <white><blocks></white> ʙʟᴏᴄᴋѕ, ᴛʜᴇ ʟɪᴍɪᴛ ɪѕ <white><limit></white>.</red>"
+  name-taken: "<prefix><red>A ʀᴇɢɪᴏɴ ɴᴀᴍᴇᴅ <white><name></white> ᴀʟʀᴇᴀᴅʏ ᴇxɪѕᴛѕ.</red>"
+  invalid-name: "<prefix><red>Rᴇɢɪᴏɴ ɴᴀᴍᴇѕ ᴍᴀʏ ᴏɴʟʏ ᴄᴏɴᴛᴀɪɴ ʟᴇᴛᴛᴇʀѕ, ᴅɪɢɪᴛѕ, ᴅᴀѕʜᴇѕ ᴀɴᴅ ᴜɴᴅᴇʀѕᴄᴏʀᴇѕ (ᴍᴀx 24 ᴄʜᴀʀѕ).</red>"
+  deleted: "<prefix><green>Rᴇɢɪᴏɴ <gold><name></gold> ᴅɪѕѕᴏʟᴠᴇᴅ, ɪᴛѕ ѕᴏɪʟ ʀᴇᴛᴜʀɴѕ ᴛᴏ ᴛʜᴇ ᴡɪʟᴅ.</green>"
+  not-found: "<prefix><red>Nᴏ ʀᴇɢɪᴏɴ ɴᴀᴍᴇᴅ <white><name></white> ᴇxɪѕᴛѕ.</red>"
+  list-header: "<gradient:#8CEE4F:#F7CE46>━━ Rᴇɢɪѕᴛᴇʀᴇᴅ Fᴀʀᴍ Rᴇɢɪᴏɴѕ ━━</gradient>"
+  list-entry: "<gray>-</gray> <gold><name></gold> <dark_gray>|</dark_gray> <white><crop></white> <dark_gray>|</dark_gray> <gray><blocks> ѕᴏɪʟ ʙʟᴏᴄᴋѕ</gray> <dark_gray>|</dark_gray> <gray><world></gray>"
+  list-empty: "<prefix><gray>Nᴏ ꜰᴀʀᴍ ʀᴇɢɪᴏɴѕ ʜᴀᴠᴇ ʙᴇᴇɴ ʀᴇɢɪѕᴛᴇʀᴇᴅ ʏᴇᴛ.</gray>"
+  info-header: "<gradient:#8CEE4F:#F7CE46>━━ <name> ━━</gradient>"
+  info-crop: "<gray>Bᴏᴜɴᴅ ᴄʀᴏᴘ:</gray> <white><crop></white>"
+  info-blocks: "<gray>Sᴍᴀʀᴛ ѕᴏɪʟ ʙʟᴏᴄᴋѕ:</gray> <white><blocks></white>"
+  info-bounds: "<gray>Bᴏᴜɴᴅѕ:</gray> <white><min></white> <dark_gray>ᴛᴏ</dark_gray> <white><max></white>"
+  info-world: "<gray>Wᴏʀʟᴅ:</gray> <white><world></white>"
+  info-owner: "<gray>Eѕᴛᴀʙʟɪѕʜᴇᴅ ʙʏ:</gray> <white><owner></white>"
+  info-created: "<gray>Cʀᴇᴀᴛᴇᴅ:</gray> <white><created></white>"
+
+# ─────────────────────────── Harvesting (Actionbar) ───────────────────────────
+harvest:
+  not-grown: "<yellow>[!]</yellow> <gray>Tʜɪѕ ᴄʀᴏᴘ ɪѕ ѕᴛɪʟʟ ᴍᴀᴛᴜʀɪɴɢ, ᴘᴀᴛɪᴇɴᴄᴇ ꜰᴀʀᴍᴇʀ.</gray>"
+  tool-denied: "<red>[!]</red> <gray>Tʜɪѕ ᴛᴏᴏʟ ᴄᴀʀʀɪᴇѕ ɴᴏ ᴇɴᴄʜᴀɴᴛᴍᴇɴᴛ ꜰᴏʀ ᴛʜɪѕ ᴄʀᴏᴘ!</gray>"
+  success: "<green>+<amount> <crop></green> <dark_gray>|</dark_gray> <gray>Sᴍᴀʀᴛ ʀᴇᴘʟᴀɴᴛ ᴇɴɢᴀɢᴇᴅ.</gray>"
+  # Legacy key (the old "dropped at your feet" text) — no longer used. Kept so an
+  # installed language.yml that still carries it does not look broken.
+  success-full: "<green>+<amount> <crop></green> <dark_gray>|</dark_gray> <yellow>Iɴᴠᴇɴᴛᴏʀʏ ꜰᴜʟʟ.</yellow>"
+  # Part of the harvest fitted: <given> went in, <lost> was discarded (nothing is dropped).
+  success-discard: "<green>+<given> <crop></green> <dark_gray>|</dark_gray> <yellow>Iɴᴠᴇɴᴛᴏʀʏ ꜰᴜʟʟ, <lost> ᴅɪѕᴄᴀʀᴅᴇᴅ.</yellow>"
+  # Nothing fitted at all.
+  inventory-full: "<red>[!]</red> <gray>Iɴᴠᴇɴᴛᴏʀʏ ꜰᴜʟʟ — <lost> <crop> ᴅɪѕᴄᴀʀᴅᴇᴅ, ɴᴏᴛʜɪɴɢ ᴅʀᴏᴘᴘᴇᴅ.</gray>"
+  remove-denied: "<red>[!]</red> <gray>Sᴍᴀʀᴛ ѕᴏɪʟ ɪѕ ᴘʀᴏᴛᴇᴄᴛᴇᴅ. Oɴʟʏ ꜰᴀʀᴍ ᴀᴅᴍɪɴɪѕᴛʀᴀᴛᴏʀѕ ᴄᴀɴ ᴜᴘʀᴏᴏᴛ ɪᴛ.</gray>"
+  farm-removed: "<gray>Sᴍᴀʀᴛ ѕᴏɪʟ ᴜɴʀᴇɢɪѕᴛᴇʀᴇᴅ. Tʜᴇ ʟᴀɴᴅ ʀᴇѕᴛѕ.</gray>"
+  bonemeal-blocked: "<yellow>[!]</yellow> <gray>Sᴍᴀʀᴛ ᴄʀᴏᴘѕ ᴛʜʀɪᴠᴇ ᴏɴ ᴛʜᴇɪʀ ᴏᴡɴ, ѕᴀᴠᴇ ʏᴏᴜʀ ʙᴏɴᴇᴍᴇᴀʟ.</gray>"
+
+# ─────────────────────────── Rare crop mutations ───────────────────────────
+# Silver 5% x5 | Gold 3% x10 | Rainbow 1% x15
+# They float above the soil as a glowing item, click to claim them.
+rare:
+  display-name-stacked: "<gradient:#FFFFFF:#F7CE46><rarity> <crop></gradient> <gold>x<multiplier></gold>"
+  names:
+    silver: "Sɪʟᴠᴇʀ"
+    gold: "Gᴏʟᴅᴇɴ"
+    rainbow: "Rᴀɪɴʙᴏᴡ"
+    candy: "Cᴀɴᴅʏ"
+    radioactive: "Rᴀᴅɪᴏᴀᴄᴛɪᴠᴇ"
+    snow: "Sɴᴏᴡ"
+    lava: "Lᴀᴠᴀ"
+    natural: "Nᴀᴛᴜʀᴀʟ"
+  # Hologram labels — RGB gradients, deliberately NOT bold (bold is hard to read
+  # floating in the world). One line per rarity so each tier gets its own palette.
+  display-name: "<gradient:#FFFFFF:#C8D8FF><rarity> <crop></gradient> <dark_gray>x<multiplier></dark_gray>"
+  display-name-silver: "<gradient:#FFFFFF:#BFD4F2:#8FA8CC><rarity> <crop></gradient> <dark_gray>x<multiplier></dark_gray>"
+  display-name-gold: "<gradient:#FFF4B0:#FFC400:#FF9A1F><rarity> <crop></gradient> <dark_gray>x<multiplier></dark_gray>"
+  display-name-candy: "<gradient:#FF7AD9:#FFD1EC><rarity> <crop></gradient> <dark_gray>x<multiplier></dark_gray>"
+  display-name-radioactive: "<gradient:#7CFF1F:#D4FF8A><rarity> <crop></gradient> <dark_gray>x<multiplier></dark_gray>"
+  display-name-snow: "<gradient:#BDEBFF:#FFFFFF><rarity> <crop></gradient> <dark_gray>x<multiplier></dark_gray>"
+  display-name-lava: "<gradient:#FF6A00:#FFC44D><rarity> <crop></gradient> <dark_gray>x<multiplier></dark_gray>"
+  display-name-natural: "<gradient:#5FD35F:#B8F2A0><rarity> <crop></gradient> <dark_gray>x<multiplier></dark_gray>"
+  display-name-rainbow: "<gradient:#FF4FD8:#8C6BFF:#4FC3FF:#4FFFA8:#FFE14F><rarity> <crop></gradient> <dark_gray>x<multiplier></dark_gray>"
+  harvested: "<green>+<amount> <rarity> <crop></green> <dark_gray>|</dark_gray> <yellow>x<multiplier> ᴍᴜᴛᴀᴛɪᴏɴ ᴄʟᴀɪᴍᴇᴅ!</yellow>"
+  harvested-chat: "<prefix><green>A <white><rarity> <crop></white> ᴍᴜᴛᴀᴛɪᴏɴ ʙᴜʀѕᴛ ᴏᴘᴇɴ ꜰᴏʀ <white><amount></white> ᴘʀᴏᴅᴜᴄᴇ <dark_gray>(x<multiplier>)</dark_gray>.</green>"
+
+# ─────────────────────────── Farm block item ───────────────────────────
+farmblock:
+  given: "<prefix><green>Rᴇᴄᴇɪᴠᴇᴅ <white><amount>x</white> <crop> Sᴍᴀʀᴛ Fᴀʀᴍ Bʟᴏᴄᴋ(ѕ). Pʟᴀᴄᴇ ᴛʜᴇᴍ ᴀɴʏᴡʜᴇʀᴇ, ᴛʜᴇʏ ɴᴇᴠᴇʀ ᴅʀʏ ᴀɴᴅ ɴᴇᴠᴇʀ ᴛʀᴀᴍᴘʟᴇ.</green>"
+  given-safe: "<prefix><aqua>Rᴇᴄᴇɪᴠᴇᴅ <white><amount>x</white> <crop> Pᴇᴀᴄᴇ Sᴏɪʟ. Iᴛ ɢʀᴏᴡѕ ᴄʀᴏᴘѕ ɴᴏʀᴍᴀʟʟʏ, ʙᴜᴛ ɴᴏ-ᴏɴᴇ ᴄᴀɴ ꜰɪɢʜᴛ ᴏɴ ɪᴛ.</aqua>"
+  placed: "<green>Sᴍᴀʀᴛ ѕᴏɪʟ ᴀɴᴄʜᴏʀᴇᴅ. <crop> ʙᴜʀѕᴛѕ ʀɪᴘᴇ ɪɴ 2 ѕᴇᴄᴏɴᴅѕ...</green>"
+  placed-safe: "<aqua>Pᴇᴀᴄᴇ ѕᴏɪʟ ᴀɴᴄʜᴏʀᴇᴅ <dark_gray>|</dark_gray> <gray>ɴᴏ PᴠP ʜᴇʀᴇ. <crop> ʙᴜʀѕᴛѕ ʀɪᴘᴇ ɪɴ 2ѕ...</gray></aqua>"
+
+# ─────────────────────────── PlaceholderAPI labels ───────────────────────────
+# Used by %farmingsim_zone% and the yes/no placeholders.
+placeholders:
+  yes: "Yᴇѕ"
+  no: "Nᴏ"
+  zone-farm: "Fᴀʀᴍ"
+  zone-peace: "Pᴇᴀᴄᴇ"
+  zone-wild: "Wɪʟᴅ"
+
+# ─────────────────────────── Protection (WorldGuard replacement) ───────────────────────────
+protection:
+  interact-denied: "<prefix><red>Yᴏᴜ ᴄᴀɴɴᴏᴛ ᴜѕᴇ ʙʟᴏᴄᴋѕ ɪɴ ᴛʜɪѕ ᴡᴏʀʟᴅ.</red>"
+  break-denied: "<red>[!]</red> <gray>Tʜᴇ ᴡᴏʀʟᴅ ɪѕ ᴘʀᴏᴛᴇᴄᴛᴇᴅ, ʏᴏᴜ ᴄᴀɴɴᴏᴛ ʙʀᴇᴀᴋ ʙʟᴏᴄᴋѕ ʜᴇʀᴇ.</gray>"
+  place-denied: "<red>[!]</red> <gray>Tʜᴇ ᴡᴏʀʟᴅ ɪѕ ᴘʀᴏᴛᴇᴄᴛᴇᴅ, ʏᴏᴜ ᴄᴀɴɴᴏᴛ ᴘʟᴀᴄᴇ ʙʟᴏᴄᴋѕ ʜᴇʀᴇ.</gray>"
+  pvp-outside-zone: "<red>[!]</red> <gray>PᴠP ᴏɴʟʏ ʜᴀᴘᴘᴇɴѕ ᴏɴ ꜰᴀʀᴍ ѕᴏɪʟ. Sᴛᴇᴘ ᴏɴᴛᴏ ᴛʜᴇ ꜰɪᴇʟᴅ.</gray>"
+  pvp-safe-soil: "<aqua>[!]</aqua> <gray>Pᴇᴀᴄᴇ ѕᴏɪʟ <dark_gray>·</dark_gray> ɴᴏ ꜰɪɢʜᴛɪɴɢ ᴏɴ ᴏʀ ᴀɢᴀɪɴѕᴛ ɪᴛ.</gray>"
+  pvp-region-denied: "<red>[!]</red> <gray>Tʜɪѕ ʀᴇɢɪᴏɴ ꜰᴏʀʙɪᴅѕ PᴠP.</gray>"
+  void-border-denied: "<red>[!]</red> <gray>Yᴏᴜ ʜᴀᴠᴇ ʀᴇᴀᴄʜᴇᴅ ᴛʜᴇ ᴇᴅɢᴇ ᴏꜰ ᴛʜᴇ ᴍᴀᴘ.</gray>"
+
+# ─────────────────────────── PvP, Combat Tag, Jail & Newbie Protection ───────────────────────────
+pvp:
+  combat-tagged: "<prefix><red>⚔ Yᴏᴜ ᴀʀᴇ ɴᴏᴡ ɪɴ ᴄᴏᴍʙᴀᴛ ꜰᴏʀ <white><seconds>ѕ</white>! Dᴏ ɴᴏᴛ ʟᴏɢ ᴏᴜᴛ ᴏʀ ᴇɴᴛᴇʀ ѕᴀꜰᴇ ᴢᴏɴᴇѕ.</red>"
+  combat-actionbar: "<red>⚔ Cᴏᴍʙᴀᴛ Tᴀɢ</red> <dark_gray>·</dark_gray> <white><seconds>ѕ</white> <dark_gray>·</dark_gray> <gray>Gʟᴏᴡɪɴɢ</gray>"
+  combat-expired: "<prefix><green>✔ Yᴏᴜ ᴀʀᴇ ɴᴏ ʟᴏɴɢᴇʀ ɪɴ ᴄᴏᴍʙᴀᴛ.</green>"
+  combat-expired-actionbar: "<green>✔ Cᴏᴍʙᴀᴛ ᴇɴᴅᴇᴅ — ʏᴏᴜ ᴀʀᴇ ѕᴀꜰᴇ</green>"
+  safe-zone-blocked: "<red>[!]</red> <gray>Yᴏᴜ ᴄᴀɴɴᴏᴛ ᴇɴᴛᴇʀ ᴀ ѕᴀꜰᴇ ᴢᴏɴᴇ ᴡʜɪʟᴇ ɪɴ ᴄᴏᴍʙᴀᴛ (<white><seconds>ѕ</white>)!</gray>"
+  combat-log-broadcast: "<prefix><red>⛓ <white><player></white> ʟᴏɢɢᴇᴅ ᴏᴜᴛ ɪɴ ᴄᴏᴍʙᴀᴛ ᴀɴᴅ ᴡᴀѕ ᴊᴀɪʟᴇᴅ ꜰᴏʀ <white><time></white>!</red>"
+
+  jail-set: "<prefix><green>Jᴀɪʟ ѕᴘᴀᴡɴ ѕᴇᴛ ᴀᴛ <white><location></white>.</green>"
+  jailed-sender: "<prefix><green>Jᴀɪʟᴇᴅ <white><player></white> ꜰᴏʀ <white><time></white>.</green>"
+  jailed-target: "<prefix><red>⛓ Yᴏᴜ ʜᴀᴠᴇ ʙᴇᴇɴ ᴊᴀɪʟᴇᴅ ꜰᴏʀ <white><time></white> <dark_gray>(<reason>)</dark_gray>. Cᴏᴍᴍᴀɴᴅѕ ᴀʀᴇ ᴅɪѕᴀʙʟᴇᴅ.</red>"
+  unjailed-sender: "<prefix><green>Rᴇʟᴇᴀѕᴇᴅ <white><player></white> ꜰʀᴏᴍ ᴊᴀɪʟ.</green>"
+  unjailed-target: "<prefix><green>✔ Yᴏᴜ ʜᴀᴠᴇ ѕᴇʀᴠᴇᴅ ʏᴏᴜʀ ѕᴇɴᴛᴇɴᴄᴇ ᴀɴᴅ ᴀʀᴇ ɴᴏᴡ ꜰʀᴇᴇ!</green>"
+  not-jailed: "<prefix><gray><white><player></white> ɪѕ ɴᴏᴛ ᴄᴜʀʀᴇɴᴛʟʏ ᴊᴀɪʟᴇᴅ.</gray>"
+  invalid-duration: "<prefix><red>Iɴᴠᴀʟɪᴅ ᴅᴜʀᴀᴛɪᴏɴ <white><input></white>. E.ɢ. <yellow>600s</yellow>, <yellow>10m</yellow>, <yellow>1h</yellow>.</red>"
+  jail-command-blocked: "<prefix><red>[!]</red> <gray>Yᴏᴜ ᴀʀᴇ ɪɴ ᴊᴀɪʟ (<white><time></white> ʟᴇꜰᴛ) ᴀɴᴅ ᴄᴀɴɴᴏᴛ ᴜѕᴇ ᴄᴏᴍᴍᴀɴᴅѕ!</gray>"
+  jail-bossbar: "<gradient:#FF4F4F:#FF9A4F>⛓ Jᴀɪʟ Sᴇɴᴛᴇɴᴄᴇ</gradient> <dark_gray>·</dark_gray> <white><time></white>"
+
+  newbie-started: "<prefix><aqua>🛡 Nᴇᴡʙɪᴇ Pʀᴏᴛᴇᴄᴛɪᴏɴ ᴀᴄᴛɪᴠᴇ ꜰᴏʀ <white><time></white> — ʏᴏᴜ ᴀʀᴇ ɪᴍᴍᴜɴᴇ ᴛᴏ PᴠP!</aqua>"
+  newbie-expired: "<prefix><yellow>🛡 Yᴏᴜʀ Nᴇᴡʙɪᴇ Pʀᴏᴛᴇᴄᴛɪᴏɴ ʜᴀѕ ᴇxᴘɪʀᴇᴅ. Sᴛᴀʏ ᴀʟᴇʀᴛ ᴏɴ ᴛʜᴇ ꜰᴀʀᴍѕ!</yellow>"
+  newbie-target-protected: "<aqua>🛡</aqua> <gray><white><player></white> ɪѕ ᴜɴᴅᴇʀ Nᴇᴡʙɪᴇ Pʀᴏᴛᴇᴄᴛɪᴏɴ (<white><time></white> ʟᴇꜰᴛ)!</gray>"
+  newbie-self-protected: "<aqua>🛡</aqua> <gray>Yᴏᴜ ᴄᴀɴɴᴏᴛ ᴀᴛᴛᴀᴄᴋ ᴏᴛʜᴇʀѕ ᴡʜɪʟᴇ ᴜɴᴅᴇʀ Nᴇᴡʙɪᴇ Pʀᴏᴛᴇᴄᴛɪᴏɴ (<white><time></white>)!</gray>"
+  newbie-bossbar: "<gradient:#4CFF8A:#8CEE4F>🛡 Nᴇᴡʙɪᴇ Pʀᴏᴛᴇᴄᴛɪᴏɴ</gradient> <dark_gray>·</dark_gray> <white><time></white> <dark_gray>·</dark_gray> <gray>PᴠP Iᴍᴍᴜɴᴇ</gray>"
+  newbie-toggled-off: "<prefix><yellow>🛡 Nᴇᴡʙɪᴇ Pʀᴏᴛᴇᴄᴛɪᴏɴ ᴛᴜʀɴᴇᴅ <red>OFF</red>. Yᴏᴜ ᴄᴀɴ ɴᴏᴡ PᴠP, ʙᴜᴛ ʏᴏᴜʀ ᴛɪᴍᴇʀ (<white><time></white> ʟᴇꜰᴛ) ѕᴛɪʟʟ ᴄᴏᴜɴᴛѕ ᴅᴏᴡɴ!</yellow>"
+  newbie-toggled-on: "<prefix><aqua>🛡 Nᴇᴡʙɪᴇ Pʀᴏᴛᴇᴄᴛɪᴏɴ ᴛᴜʀɴᴇᴅ <green>ON</green> (<white><time></white> ʟᴇꜰᴛ).</aqua>"
+  newbie-toggle-expired: "<prefix><red>[!]</red> <gray>Yᴏᴜ ɴᴏ ʟᴏɴɢᴇʀ ʜᴀᴠᴇ Nᴇᴡʙɪᴇ Pʀᴏᴛᴇᴄᴛɪᴏɴ ᴛɪᴍᴇ ʀᴇᴍᴀɪɴɪɴɢ!</gray>"
+
+# ─────────────────────────── Legendary weapon skills ───────────────────────────
+weaponskill:
+  names:
+    god_lightning: "Gᴏᴅ Lɪɢʜᴛɴɪɴɢ"
+    bone_eruption: "Bᴏɴᴇ Eʀᴜᴘᴛɪᴏɴ"
+    twin_fang: "Tᴡɪɴ Fᴀɴɢ"
+    soul_harvest: "Sᴏᴜʟ Hᴀʀᴠᴇѕᴛ"
+
+  lore-header: "<bold><gradient:#FF4FD8:#8C6BFF:#4FC3FF>Lᴇɢᴇɴᴅᴀʀʏ Sᴋɪʟʟѕ</gradient></bold>"
+  lore-entry: "<gray>✦ <white><skill></white> <dark_gray>·</dark_gray> <cooldown>ѕ</gray>"
+  lore-hint: "<dark_gray>Rɪɢʜᴛ-ᴄʟɪᴄᴋ ᴛᴏ ᴜɴʟᴇᴀѕʜ</dark_gray>"
+
+  cast: "<gradient:#FF4FD8:#4FC3FF>✦ <skill></gradient> <dark_gray>|</dark_gray> <gray>ᴜɴʟᴇᴀѕʜᴇᴅ</gray>"
+  cooldown: "<red>[!]</red> <gray>Rᴇᴄʜᴀʀɢɪɴɢ <dark_gray>·</dark_gray> <white><seconds>ѕ</white></gray>"
+  twin-fang-solo: "<gradient:#4FE38A:#B6FF4F>✦ Cʀᴇѕᴄᴇɴᴛ Fᴀɴɢ</gradient> <dark_gray>|</dark_gray> <gray>ᴏɴᴇ ʙʟᴀᴅᴇ <dark_gray>·</dark_gray> 50%</gray>"
+  twin-fang-dual: "<gradient:#2ED155:#8CEE4F:#B6FF4F>✦✦ Cʀᴏѕѕɪɴɢ Fᴀɴɢ</gradient> <dark_gray>|</dark_gray> <gray>ᴛᴡɪɴ ʙʟᴀᴅᴇѕ <dark_gray>·</dark_gray> 100%</gray>"
+
+  hold-item: "<prefix><red>Hᴏʟᴅ ᴛʜᴇ ᴡᴇᴀᴘᴏɴ ʏᴏᴜ ᴡᴀɴᴛ ᴛᴏ ꜰᴏʀɢᴇ.</red>"
+  unknown: "<prefix><red>Uɴᴋɴᴏᴡɴ ѕᴋɪʟʟ <white><input></white>. Aᴠᴀɪʟᴀʙʟᴇ: <yellow><available></yellow>.</red>"
+  added: "<prefix><green>Fᴏʀɢᴇᴅ <white><skill></white> ᴏɴᴛᴏ ʏᴏᴜʀ ᴡᴇᴀᴘᴏɴ <dark_gray>(<cooldown>ѕ ᴄᴏᴏʟᴅᴏᴡɴ)</dark_gray>.</green>"
+  removed: "<prefix><yellow>Sᴛʀɪᴘᴘᴇᴅ <white><skill></white> ꜰʀᴏᴍ ʏᴏᴜʀ ᴡᴇᴀᴘᴏɴ.</yellow>"
+  already-has: "<prefix><gray>Tʜɪѕ ᴡᴇᴀᴘᴏɴ ᴀʟʀᴇᴀᴅʏ ᴄᴀʀʀɪᴇѕ <white><skill></white>.</gray>"
+  missing: "<prefix><gray>Tʜɪѕ ᴡᴇᴀᴘᴏɴ ᴅᴏᴇѕ ɴᴏᴛ ᴄᴀʀʀʏ <white><skill></white>.</gray>"
+  cleared: "<prefix><yellow>Eᴠᴇʀʏ ѕᴋɪʟʟ ᴡᴀѕ ѕᴛʀɪᴘᴘᴇᴅ ꜰʀᴏᴍ ᴛʜᴇ ᴡᴇᴀᴘᴏɴ.</yellow>"
+  list-header: "<gradient:#FF4FD8:#4FC3FF>━━ Lᴇɢᴇɴᴅᴀʀʏ Sᴋɪʟʟѕ ━━</gradient>"
+  list-entry: "<gray>✦</gray> <white><skill></white> <dark_gray>|</dark_gray> <gray><damage> ᴅᴍɢ <dark_gray>·</dark_gray> <cooldown>ѕ</gray>"
+  list-empty: "<prefix><gray>Tʜɪѕ ᴡᴇᴀᴘᴏɴ ᴄᴀʀʀɪᴇѕ ɴᴏ ѕᴋɪʟʟѕ ʏᴇᴛ.</gray>"
+
+# ─────────────────────────── Supernatural weather ───────────────────────────
+weather:
+  bossbar-multiple: "<gradient:#8CEE4F:#F7CE46><weather></gradient> <dark_gray>|</dark_gray> <white><time></white> <gray>(<count> fronts, stackable mutations)</gray>"
+  started-multiple: "<prefix><green><count> weather fronts are active:</green> <white><weather></white> <gray>for <minutes> minute(s). Distinct mutations can stack on one crop.</gray>"
+  subtitle-multiple: "<yellow><count> fronts at once</yellow> <gray>with stackable mutations</gray>"
+  names:
+    candy: "Cᴀɴᴅʏ Sᴛᴏʀᴍ"
+    radioactive: "Rᴀᴅɪᴏᴀᴄᴛɪᴠᴇ Fᴀʟʟᴏᴜᴛ"
+    snow: "Sɴᴏᴡꜰᴀʟʟ"
+    lava: "Lᴀᴠᴀ Rᴀɪɴ"
+    natural: "Nᴀᴛᴜʀᴀʟ Rᴀɪɴ"
+  # A front may carry its own boss-bar line; fronts without one use `bossbar` below.
+  bossbar-snow: "<gradient:#BDEBFF:#FFFFFF><weather></gradient> <dark_gray>|</dark_gray> <white><time></white> <dark_gray>|</dark_gray> <yellow>x<multiplier> ᴍᴜᴛᴀᴛɪᴏɴ</yellow>"
+  bossbar-lava: "<gradient:#FF6A00:#FFC44D><weather></gradient> <dark_gray>|</dark_gray> <white><time></white> <dark_gray>|</dark_gray> <yellow>x<multiplier> ᴍᴜᴛᴀᴛɪᴏɴ</yellow>"
+  bossbar-natural: "<gradient:#5FD35F:#B8F2A0><weather></gradient> <dark_gray>|</dark_gray> <white><time></white> <dark_gray>|</dark_gray> <yellow>x<multiplier> ᴍᴜᴛᴀᴛɪᴏɴ</yellow>"
+  # The boss bar is rendered to legacy colours, so keep it simple.
+  bossbar: "<gradient:#FF7AD9:#FFD1EC><weather></gradient> <dark_gray>|</dark_gray> <white><time></white> <dark_gray>|</dark_gray> <yellow>x<multiplier> ᴍᴜᴛᴀᴛɪᴏɴ</yellow>"
+  started: "<prefix><gradient:#FF7AD9:#7CFF1F><weather></gradient> <gray>ʀᴏʟʟѕ ɪɴ ꜰᴏʀ <white><minutes></white> ᴍɪɴᴜᴛᴇ(ѕ) <dark_gray>·</dark_gray> ᴇxᴄʟᴜѕɪᴠᴇ <white>x<multiplier></white> ᴄʀᴏᴘѕ!</gray>"
+  ended: "<prefix><gray>Tʜᴇ <white><weather></white> ʜᴀѕ ᴘᴀѕѕᴇᴅ.</gray>"
+  title: "<gradient:#FF7AD9:#7CFF1F><weather></gradient>"
+  subtitle: "<gray>Exᴄʟᴜѕɪᴠᴇ <white>x<multiplier></white> ᴍᴜᴛᴀᴛɪᴏɴѕ ᴀʀᴇ ʟɪᴠᴇ</gray>"
+  status-clear: "<prefix><gray>Tʜᴇ ѕᴋɪᴇѕ ᴀʀᴇ ᴄʟᴇᴀʀ.</gray>"
+  status-active: "<prefix><green><weather></green> <gray>ɪѕ ᴏᴠᴇʀʜᴇᴀᴅ ꜰᴏʀ ᴀɴᴏᴛʜᴇʀ <white><seconds>ѕ</white>.</gray>"
+  stopped: "<prefix><yellow>Tʜᴇ ꜰʀᴏɴᴛ ᴡᴀѕ ᴅɪѕᴘᴇʀѕᴇᴅ.</yellow>"
+  unknown: "<prefix><red>Uɴᴋɴᴏᴡɴ ᴡᴇᴀᴛʜᴇʀ <white><input></white>. Aᴠᴀɪʟᴀʙʟᴇ: <yellow><available></yellow>.</red>"
+
+# ─────────────────────────── Sky supply drops ───────────────────────────
+chest:
+  names:
+    normal: "Nᴏʀᴍᴀʟ Sᴜᴘᴘʟʏ"
+    rare: "Rᴀʀᴇ Sᴜᴘᴘʟʏ"
+    legendary: "Lᴇɢᴇɴᴅᴀʀʏ Sᴜᴘᴘʟʏ"
+  hologram: "<bold><white><tier></white></bold><newline><gray>Cʟɪᴄᴋ ᴛᴏ ᴏᴘᴇɴ <dark_gray>·</dark_gray> <yellow><min>-<max></yellow></gray>"
+  wand-given: "<prefix><green>Rᴇᴄᴇɪᴠᴇᴅ ᴛʜᴇ <white><tier></white> ᴡᴀɴᴅ. Rɪɢʜᴛ-ᴄʟɪᴄᴋ ᴀ ʙʟᴏᴄᴋ ᴛᴏ ᴍᴀʀᴋ ᴀ ᴘᴀᴅ.</green>"
+  pad-created: "<prefix><green>Pᴀᴅ <gold><id></gold> ѕᴇᴛ ꜰᴏʀ <white><tier></white> ᴀᴛ <white><location></white>.</green>"
+  unknown-tier: "<prefix><red>Uɴᴋɴᴏᴡɴ ᴛɪᴇʀ <white><input></white>. Aᴠᴀɪʟᴀʙʟᴇ: <yellow><available></yellow>.</red>"
+  event-started: "<prefix><gradient:#FFD14F:#FF3B3B>Sᴜᴘᴘʟʏ ᴅʀᴏᴘ ɪɴᴄᴏᴍɪɴɢ!</gradient> <gray><count> ᴄʜᴇѕᴛ(ѕ) ꜰᴀʟʟɪɴɢ.</gray>"
+  title: "<gradient:#FFD14F:#FF3B3B>Sᴜᴘᴘʟʏ Dʀᴏᴘ</gradient>"
+  subtitle: "<gray><count> ᴄʜᴇѕᴛ(ѕ) ꜰᴀʟʟɪɴɢ ꜰʀᴏᴍ ᴛʜᴇ ѕᴋʏ</gray>"
+  started: "<prefix><green>Dʀᴏᴘᴘᴇᴅ <white><count></white> ᴄʜᴇѕᴛ(ѕ).</green>"
+  no-pads: "<prefix><red>Nᴏ ᴘᴀᴅѕ ᴀʀᴇ ѕᴇᴛ. Uѕᴇ <yellow>/chestwand</yellow> ꜰɪʀѕᴛ.</red>"
+  claimed: "<prefix><green>Oᴘᴇɴᴇᴅ ᴀ <white><tier></white> <dark_gray>·</dark_gray> <gradient:#F7CE46:#FFE9A8>+<coins> Fᴀʀᴍ Cᴏɪɴ</gradient><green>. Bᴀʟᴀɴᴄᴇ: <white><balance></white>.</green>"
+  jackpot: "<prefix><gradient:#FFD14F:#FF3B3B>★ JACKPOT ★</gradient> <gray><tier> ᴘᴀɪᴅ <white><coins></white> ᴄᴏɪɴѕ! Bᴀʟᴀɴᴄᴇ: <white><balance></white>.</gray>"
+  mega-jackpot: "<prefix><gradient:#FF4FD8:#FFD14F:#4FC3FF>★★ MEGA JACKPOT ★★</gradient> <gray><white><coins></white> ᴄᴏɪɴѕ!! Bᴀʟᴀɴᴄᴇ: <white><balance></white>.</gray>"
+  broadcast-jackpot: "<prefix><yellow><player> ʜɪᴛ ᴛʜᴇ ᴊᴀᴄᴋᴘᴏᴛ ꜰᴏʀ <white><coins></white> ᴄᴏɪɴѕ!</yellow>"
+  broadcast-mega: "<prefix><gradient:#FF4FD8:#FFD14F><player> ʜɪᴛ ᴛʜᴇ MEGA ᴊᴀᴄᴋᴘᴏᴛ ꜰᴏʀ <coins> ᴄᴏɪɴѕ!!</gradient>"
+  already-claimed: "<red>[!]</red> <gray>Yᴏᴜ ᴀʟʀᴇᴀᴅʏ ᴏᴘᴇɴᴇᴅ ᴛʜɪѕ ᴄʜᴇѕᴛ.</gray>"
+  time-added: "<prefix><green>Sᴜᴘᴘʟʏ ᴅʀᴏᴘѕ ᴡɪʟʟ ɴᴏᴡ ꜰɪʀᴇ ᴀᴛ <white><hour></white>.</green>"
+  time-removed: "<prefix><yellow>Rᴇᴍᴏᴠᴇᴅ ᴛʜᴇ <white><hour></white> ᴅʀᴏᴘ.</yellow>"
+  time-exists: "<prefix><gray><hour> ɪѕ ᴀʟʀᴇᴀᴅʏ ѕᴄʜᴇᴅᴜʟᴇᴅ.</gray>"
+  time-missing: "<prefix><gray><hour> ᴡᴀѕ ɴᴏᴛ ѕᴄʜᴇᴅᴜʟᴇᴅ.</gray>"
+  time-invalid: "<prefix><red><white><input></white> ɪѕ ɴᴏᴛ ᴀɴ ʜᴏᴜʀ ʙᴇᴛᴡᴇᴇɴ <white>0</white> ᴀɴᴅ <white>24</white>.</red>"
+  time-cleared: "<prefix><yellow>Eᴠᴇʀʏ ᴅʀᴏᴘ ʜᴏᴜʀ ᴡᴀѕ ᴄʟᴇᴀʀᴇᴅ.</yellow>"
+  time-header: "<gradient:#FFD14F:#FF3B3B>━━ Dʀᴏᴘ Sᴄʜᴇᴅᴜʟᴇ ━━</gradient>"
+  time-entry: "<gray>-</gray> <white><hour></white>"
+  time-empty: "<prefix><gray>Nᴏ ᴅʀᴏᴘ ʜᴏᴜʀѕ ѕᴇᴛ. Tʀʏ <yellow>/chestspawntime 20</yellow>.</gray>"
+  ended: "<prefix><yellow>Eᴠᴇɴᴛ ᴇɴᴅᴇᴅ <dark_gray>·</dark_gray> <white><count></white> ᴄʜᴇѕᴛ(ѕ) ᴄʟᴇᴀʀᴇᴅ, ᴄʀᴏᴘѕ ʀᴇѕᴛᴏʀᴇᴅ.</yellow>"
+  none-live: "<prefix><gray>Nᴏ ᴄʜᴇѕᴛ ɪѕ ᴏɴ ᴛʜᴇ ɢʀᴏᴜɴᴅ ʀɪɢʜᴛ ɴᴏᴡ.</gray>"
+  pad-list-header: "<gradient:#FFD14F:#FF3B3B>━━ Cʜᴇѕᴛ Pᴀᴅѕ (<count>) ━━</gradient>"
+  pad-list-entry: "<gray>-</gray> <gold><id></gold> <dark_gray>|</dark_gray> <white><tier></white> <dark_gray>|</dark_gray> <gray><location></gray>"
+  pad-list-empty: "<prefix><gray>Nᴏ ᴘᴀᴅѕ ᴀʀᴇ ѕᴇᴛ. Uѕᴇ <yellow>/chestwand</yellow> ꜰɪʀѕᴛ.</gray>"
+  pad-deleted: "<prefix><green>Pᴀᴅ <gold><id></gold> ᴅᴇʟᴇᴛᴇᴅ.</green>"
+  pad-not-found: "<prefix><red>Nᴏ ᴘᴀᴅ ɴᴀᴍᴇᴅ <white><id></white>. Tʀʏ <yellow>/chestdrop list</yellow>.</red>"
+  pad-cleared: "<prefix><yellow>Dᴇʟᴇᴛᴇᴅ ᴀʟʟ <white><count></white> ᴘᴀᴅ(ѕ).</yellow>"
+
+# ─────────────────────────── Animated leaderboards (/farmlb) ───────────────────────────
+leaderboard:
+  spawned: "<prefix><green>Sᴘᴀᴡɴᴇᴅ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ <gold>#<id></gold> ᴀᴛ <white><location></white>. Uѕᴇ <yellow>/farmlb remove <id></yellow> ᴛᴏ ʀᴇᴍᴏᴠᴇ ɪᴛ.</green>"
+  deleted: "<prefix><green>Lᴇᴀᴅᴇʀʙᴏᴀʀᴅ <gold>#<id></gold> ʀᴇᴍᴏᴠᴇᴅ.</green>"
+  cleared: "<prefix><yellow>Dᴇʟᴇᴛᴇᴅ <white><count></white> ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ(ѕ).</yellow>"
+  not-found: "<prefix><red>Nᴏ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ ɴᴀᴍᴇᴅ <white><id></white>.</red>"
+  list-header: "<gradient:#8CEE4F:#F7CE46>━━ Lᴇᴀᴅᴇʀʙᴏᴀʀᴅѕ (<count>) ━━</gradient>"
+  list-entry: "<gray>-</gray> <gold><id></gold> <dark_gray>|</dark_gray> <gray><location></gray>"
+  list-empty: "<prefix><gray>Nᴏ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅѕ ʜᴀᴠᴇ ʙᴇᴇɴ ѕᴘᴀᴡɴᴇᴅ. Tʀʏ <yellow>/farmlb spawn</yellow>.</gray>"
+  refreshed: "<prefix><green>Lᴇᴀᴅᴇʀʙᴏᴀʀᴅ ᴅᴀᴛᴀ ᴀɴᴅ ᴄᴏɴꜰɪɢ ʀᴇꜰʀᴇѕʜᴇᴅ.</green>"
+  started: "<prefix><green>Tʜᴇ ѕɪɴɢʟᴇ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ ɪѕ ɴᴏᴡ ʀᴜɴɴɪɴɢ ᴀɴᴅ ʀᴏᴛᴀᴛɪɴɢ ᴀʟʟ 6 ᴛᴏᴘѕ.</green>"
+  stopped: "<prefix><yellow>Lᴇᴀᴅᴇʀʙᴏᴀʀᴅ ᴀɴɪᴍᴀᴛɪᴏɴ ѕᴛᴏᴘᴘᴇᴅ. Pʟᴀᴄᴇᴍᴇɴᴛ ᴡᴀѕ ᴋᴇᴘᴛ; ᴜѕᴇ <white>/farmlb start</white>.</yellow>"
+  already-running: "<prefix><gray>Tʜᴇ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ ɪѕ ᴀʟʀᴇᴀᴅʏ ʀᴜɴɴɪɴɢ.</gray>"
+  already-stopped: "<prefix><gray>Tʜᴇ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ ɪѕ ᴀʟʀᴇᴀᴅʏ ѕᴛᴏᴘᴘᴇᴅ.</gray>"
+  no-placement: "<prefix><red>Nᴏ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ ᴘʟᴀᴄᴇᴍᴇɴᴛ ᴇxɪѕᴛѕ. Uѕᴇ <white>/farmlb spawn</white> ꜰɪʀѕᴛ.</red>"
+  status-running: "<prefix><green>Sᴛᴀᴛᴜѕ: RUNNING</green> <dark_gray>|</dark_gray> <gray>ᴘʟᴀᴄᴇᴍᴇɴᴛѕ <white><count></white> <dark_gray>|</dark_gray> 6 ᴀᴜᴛᴏ-ʀᴏᴛᴀᴛɪɴɢ ᴛᴏᴘѕ</gray>"
+  status-stopped: "<prefix><yellow>Sᴛᴀᴛᴜѕ: STOPPED</yellow> <dark_gray>|</dark_gray> <gray>ᴘʟᴀᴄᴇᴍᴇɴᴛѕ <white><count></white></gray>"
+  command-error: "<prefix><red>Lᴇᴀᴅᴇʀʙᴏᴀʀᴅ ᴄᴏᴍᴍᴀɴᴅ ꜰᴀɪʟᴇᴅ <dark_gray>(<error>)</dark_gray>. Cʜᴇᴄᴋ ᴄᴏɴѕᴏʟᴇ.</red>"
+  help-header: "<gradient:#8CEE4F:#F7CE46>━━ Fᴀʀᴍ Lᴇᴀᴅᴇʀʙᴏᴀʀᴅ ━━</gradient>"
+  help-footer: "<dark_gray>Oɴᴇ ʙᴏᴀʀᴅ <dark_gray>·</dark_gray> 6 ᴛᴏᴘѕ <dark_gray>·</dark_gray> 7ѕ ʀᴏᴛᴀᴛɪᴏɴ</dark_gray>"
+  help-lines:
+    - "<yellow>/farmmem</yellow> <dark_gray>-</dark_gray> <gray>Sʜᴏᴡ ᴘʟᴜɢɪɴ ᴍᴇᴍᴏʀʏ ʀᴇᴘᴏʀᴛ.</gray>"
+    - "<yellow>/farmgemutil add <gem></yellow> <dark_gray>-</dark_gray> <gray>Sᴏᴄᴋᴇᴛ ᴀɴ Iɴꜰɪɴɪᴛᴇ Sᴛᴏɴᴇ.</gray>"
+    - "<yellow>/farmallgemutil add</yellow> <dark_gray>-</dark_gray> <gray>Fᴏʀɢᴇ ᴀʟʟ ꜰɪᴠᴇ ѕᴛᴏɴᴇѕ.</gray>"
+    - "<yellow>/farmlb spawn [id]</yellow> <dark_gray>-</dark_gray> <gray>ѕᴘᴀᴡɴ ᴀ ɴᴇᴡ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ (1, 2, ...)</gray>"
+    - "<yellow>/farmlb remove <id|all></yellow> <dark_gray>-</dark_gray> <gray>ʀᴇᴍᴏᴠᴇ ᴀ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ ʙʏ ɪᴅ</gray>"
+    - "<yellow>/farmlb start</yellow> <dark_gray>-</dark_gray> <gray>ѕᴛᴀʀᴛ ᴛʜᴇ ᴀɴɪᴍᴀᴛɪᴏɴ</gray>"
+    - "<yellow>/farmlb stop</yellow> <dark_gray>-</dark_gray> <gray>ѕᴛᴏᴘ ᴠɪѕᴜᴀʟѕ, ᴋᴇᴇᴘ ᴘʟᴀᴄᴇᴍᴇɴᴛ</gray>"
+    - "<yellow>/farmlb status</yellow> <dark_gray>-</dark_gray> <gray>ѕʜᴏᴡ ʀᴜɴɴɪɴɢ ѕᴛᴀᴛᴇ</gray>"
+    - "<yellow>/farmlb refresh</yellow> <dark_gray>-</dark_gray> <gray>ʀᴇʟᴏᴀᴅ ᴅᴀᴛᴀ + leaderboard.yml</gray>"
+
+# ─────────────────────────── /farmpapi (PlaceholderAPI catalogue) ───────────────────────────
+papi:
+  header: "<gradient:#8CEE4F:#F7CE46>━━ PʟᴀᴄᴇʜᴏʟᴅᴇʀAᴘɪ Cᴀᴛᴀʟᴏɢᴜᴇ ━━</gradient>"
+  installed: "<green>✔ PᴀᴄᴇʜᴏʟᴅᴇʀAᴘɪ ɪɴꜱᴛᴀʟʟᴇᴅ</green> <dark_gray>·</dark_gray> <gray>v<version></gray>"
+  missing: "<red>✘ PʟᴀᴄᴇʜᴏʟᴅᴇʀAᴘɪ ɴᴏᴛ ɪɴꜱᴛᴀʟʟᴇᴅ</red> <dark_gray>·</dark_gray> <gray>Tʜᴇѕᴇ ᴘʟᴀᴄᴇʜᴏʟᴅᴇʀѕ ʀᴇᴍᴀɪɴ ᴜɴᴀᴠᴀɪʟᴀʙʟᴇ ᴜɴᴛɪʟ ʏᴏᴜ ɪɴꜱᴛᴀʟʟ ɪᴛ.</gray>"
+  section-farm: "<bold><gradient:#FFD14F:#FFE9A8>Sʜᴏʀᴛ ɴᴀᴍᴇsᴘᴀᴄᴇ — %farm_...%</gradient></bold>"
+  section-stats: "<bold><gradient:#8CEE4F:#F7CE46>Sᴛᴀᴛɪꜱᴛɪᴄꜱ ɴᴀᴍᴇsᴘᴀᴄᴇ — %farmingsim_...%</gradient></bold>"
+  entry: "  <yellow><placeholder></yellow> <dark_gray>—</dark_gray> <gray><description></gray>"
+  usage: "<gray>Uѕᴇ ɪɴѕɪᴅᴇ ᴀɴʏ Pᴀᴘɪ ᴄᴏɴѕᴜᴍᴇʀ: ꕈᴄᴏʀᴇʙᴏᴀʀᴅꜱ, ʜᴏʟᴏɢʀᴀᴍꜱ, ᴄʜᴀᴛ, Tᴀʙ, ʙᴏꜱꜱ ʙᴀʀꜱ…</gray>"
+  footer: "<dark_gray>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</dark_gray>"
+
+# ─────────────────────────── Legendary weapon enchantments & stats ───────────────────────────
+weapon:
+  # Forged weapons rename themselves: archetype label + real material.
+  name-template: "<bold><gradient:#F7CE46:#FFE9A8><archetype></gradient></bold> <dark_gray>·</dark_gray> <gray><material></gray>"
+  archetype-names:
+    sword: "Bʟᴀᴅᴇ"
+    axe: "Hᴀᴄᴋ"
+    mace: "Cᴇꜱᴛᴇʀ"
+    trident: "Tʀɪᴅᴇɴᴛ"
+    bow: "Bᴏᴡ"
+    crossbow: "Cʀᴏꜱꜱʙᴏᴡ"
+    hoe: "Tɪʟʟᴇʀ"
+    shovel: "Sʜᴏᴠᴇʟ"
+    pickaxe: "Pɪᴄᴋ"
+    other: "Wᴇᴀᴘᴏɴ"
+  lore-enchants-header: "<bold><gradient:#F7CE46:#FFE9A8>Eɴᴄʜᴀɴᴛᴍᴇɴᴛѕ</gradient></bold>"
+  # One enchant per line: Sharpness: XL
+  lore-enchants: "<gray><enchant>: <level></gray>"
+  lore-unbreakable: "<dark_gray>Uɴʙʀᴇᴀᴋᴀʙʟᴇ</dark_gray>"
+  lore-stats-header: "<bold><gradient:#8CEE4F:#F7CE46>Sᴛᴀᴛѕ</gradient></bold>"
+  lore-stat: "<gray>✦ <stat> <dark_gray>·</dark_gray> <gradient:#F7CE46:#FFE9A8><value></gradient>"
+  lore-affinity: "<green>★ Aꜰꜰɪɴɪᴛʏ: <skill> <dark_gray>·</dark_gray> +25% ѕᴛᴀᴛѕ</green>"
+  stats:
+    pvp_damage: "Pᴠᴘ Dᴀᴍᴀɢᴇ"
+    pve_damage: "Pᴠᴇ Dᴀᴍᴀɢᴇ"
+    crit_chance: "Cʀɪᴛɪᴄᴀʟ Cʜᴀɴᴄᴇ"
+    crit_multiplier: "Cʀɪᴛɪᴄᴀʟ Dᴀᴍᴀɢᴇ"
+    life_steal: "Lɪꜰᴇ Sᴛᴇᴀʟ"
+
+# ─────────────────────────── /farmmem (memory report) ───────────────────────────
+mem:
+  header: "<gradient:#8CEE4F:#F7CE46>━━ Mᴇᴍᴏʀʏ Rᴇᴘᴏʀᴛ ━━</gradient>"
+  heap: "<gray>Hᴇᴀᴘ <dark_gray>·</dark_gray> <white><used> MB</white> / <white><total> MB</white> <dark_gray>(ᴍᴀx <max> MB)</dark_gray></gray>"
+  section-registries: "<bold><gradient:#F7CE46:#FFE9A8>Rᴇɢɪѕᴛʀɪᴇѕ</gradient></bold>"
+  section-runtime: "<bold><gradient:#8CEE4F:#F7CE46>Rᴜɴᴛɪᴍᴇ Cᴀᴄʜᴇѕ</gradient></bold>"
+  entry: "<gray><label> <dark_gray>·</dark_gray> <white><value></white></gray>"
+  footer: "<dark_gray>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</dark_gray>"
+
+# ─────────────────────────── The five Infinite Stones (/farmgemutil) ───────────────────────────
+gem:
+  names:
+    infinite_ember: "Iɴꜰɪɴɪᴛᴇ Eᴍʙᴇʀ"
+    infinite_frost: "Iɴꜰɪɴɪᴛᴇ Fʀᴏꜱᴛ"
+    infinite_miasma: "Iɴꜰɪɴɪᴛᴇ Mɪᴀꜱᴍᴀ"
+    infinite_tempest: "Iɴꜰɪɴɪᴛᴇ Tᴇᴍᴘᴇꜱᴛ"
+    infinite_soul: "Iɴꜰɪɴɪᴛᴇ Sᴏᴜʟ"
+  lore-header: "<bold><gradient:#FF6A00:#FFE14F:#C084FC>Iɴꜰɪɴɪᴛᴇ Sᴛᴏɴᴇѕ</gradient></bold>"
+  lore-entry: "<gray>✦ <white><gem></white> <dark_gray>·</dark_gray> <gray><effect></gray>"
+  lore-hint: "<dark_gray>Sᴏᴄᴋᴇᴛᴇᴅ ɪɴ ᴛʜᴇ ʟᴇꜰᴛ ʜᴀɴᴅ ʙʏ ᴅᴇꜰᴀᴜʟᴛ</dark_gray>"
+  combined-header: "<bold><gradient:#FF6A00:#8CEE4F:#C084FC>Cᴏᴍʙɪɴᴇᴅ Sᴛᴏɴᴇ Pᴏᴡᴇʀ</gradient></bold>"
+  combined-entry: "<gray>✦ <white><gem></white>"
+  combined-hint: "<green>▸ Sᴛᴏʀᴇ ɪɴ ʏᴏᴜʀ ʟᴇꜰᴛ ʜᴀɴᴅ, ʀɪɢʜᴛ-ᴄʟɪᴄᴋ ᴛᴏ ʟᴇᴀѕʜ</green>"
+  name-combined: "<bold><gradient:#FF6A00:#8CEE4F:#C084FC>Iɴꜰɪɴɪᴛᴇ Nᴇxᴜꜱ</gradient></bold>"
+  name-multi: "<bold><gradient:#FF6A00:#C084FC>Iɴꜰɪɴɪᴛᴇ Aʀѕᴇɴᴀʟ</gradient></bold> <dark_gray>[<count>]</dark_gray>"
+  must-hold-item: "<prefix><red>Hᴏʟᴅ ᴛʜᴇ ɪᴛᴇᴍ ʏᴏᴜ ᴡᴀɴᴛ ᴛᴏ ѕᴏᴄᴋᴇᴛ ɪɴᴛᴏ.</red>"
+  unknown: "<prefix><red>Uɴᴋɴᴏᴡɴ ѕᴛᴏɴᴇ <white><input></white>. Aᴠᴀɪʟᴀʙʟᴇ: <yellow><available></yellow>.</red>"
+  added: "<prefix><green>Sᴏᴄᴋᴇᴛᴇᴅ <white><gem></white> <dark_gray>(<count> ѕᴛᴏɴᴇѕ)</dark_gray>.</green>"
+  already-has: "<prefix><gray>Thᴀᴛ ᴛᴏᴏʟ ᴀʟʀᴇᴀᴅʏ ᴄᴀʀʀɪᴇѕ <white><gem></white>.</gray>"
+  cleared: "<prefix><yellow>Eᴠᴇʀʏ ѕᴛᴏɴᴇ ᴡᴀѕ ѕᴛʀɪᴘᴘᴇᴅ.</yellow>"
+  list-header: "<gradient:#FF6A00:#C084FC>━━ Sᴏᴄᴋᴇᴛᴇᴅ Sᴛᴏɴᴇѕ (<count>) ━━</gradient>"
+  list-entry: "<gray>✦</gray> <white><gem></white> <dark_gray>·</dark_gray> <gray><effect></gray>"
+  list-combined: "<green>★ Cᴏᴍʙɪɴᴇᴅ ꜰɪᴠᴇ-ѕᴛᴏɴᴇ ѕᴋɪʟʟ ᴀᴄᴛɪᴠᴇ</green>"
+  list-empty: "<prefix><gray>Thɪѕ ɪᴛᴇᴍ ʜᴀѕ ɴᴏ ѕᴛᴏɴᴇѕ ѕᴏᴄᴋᴇᴛᴇᴅ ʏᴇᴛ.</gray>"
+  all-added: "<prefix><gradient:#FF6A00:#8CEE4F:#C084FC>Sᴄᴏʀᴄʜᴇᴅ ᴀʟʟ <white><count></white> Iɴꜰɪɴɪᴛᴇ Sᴛᴏɴᴇѕ ɪɴᴛᴏ ᴏɴᴇ ɪᴛᴇᴍ!</gradient>"
+  all-already: "<prefix><gray>Thɪѕ ɪᴛᴇᴍ ᴀʟʀᴇᴀᴅʏ ᴄᴀʀʀɪᴇꜱ ᴛʜᴇ ᴄᴏᴍʙɪɴᴇᴅ ꜰɪᴠᴇ-ѕᴛᴏɴᴇ ᴘᴏᴡᴇʀ.</gray>"
+  activated: "<gradient:#FF6A00:#8CEE4F:#C084FC>✦ Cᴏᴍʙɪɴᴇᴅ Sᴛᴏɴᴇ Bᴜʀѕᴛ</gradient> <dark_gray>·</dark_gray> <gray>ʀᴇᴀᴅʏ ɪɴ <white><seconds>ѕ</white></gray>"
+  cooldown: "<red>[!]</red> <gray>Sᴛᴏɴᴇ ᴄᴏᴏʟᴅᴏᴡɴ · <white><seconds>ѕ</white> ʟᴇꜰᴛ</gray>"
+
+# ─────────────────────────── /cooldown (admin) ───────────────────────────
+cooldown:
+  cleared: "<prefix><green>Cʟᴇᴀʀᴇᴅ <white><count></white> ᴄᴏᴏʟᴅᴏᴡɴ(ѕ) ꜰᴏʀ <white><player></white>.</green>"
+  cleared-skill: "<prefix><green>Cʟᴇᴀʀᴇᴅ <white><skill></white> ꜰᴏʀ <white><player></white>.</green>"
+  cleared-everyone: "<prefix><green>Cʟᴇᴀʀᴇᴅ ᴄᴏᴏʟᴅᴏᴡɴѕ ꜰᴏʀ <white><players></white> ᴘʟᴀʏᴇʀ(ѕ).</green>"
+  skill-ready: "<prefix><gray><skill> ᴡᴀѕ ᴀʟʀᴇᴀᴅʏ ʀᴇᴀᴅʏ ꜰᴏʀ <white><player></white>.</gray>"
+  none: "<prefix><gray><player> ʜᴀѕ ɴᴏ ѕᴋɪʟʟ ᴏɴ ᴄᴏᴏʟᴅᴏᴡɴ.</gray>"
+  unknown-player: "<prefix><red><white><player></white> ɪѕ ɴᴏᴛ ᴏɴʟɪɴᴇ.</red>"
+  notify: "<prefix><green>Yᴏᴜʀ ѕᴋɪʟʟ ᴄᴏᴏʟᴅᴏᴡɴѕ ᴡᴇʀᴇ ʀᴇꜰʀᴇѕʜᴇᴅ.</green>"
+  notify-skill: "<prefix><green><skill> ɪѕ ʀᴇᴀᴅʏ ᴀɢᴀɪɴ.</green>"
+  list-header: "<gradient:#FF4FD8:#4FC3FF>━━ <player> ━━</gradient>"
+  list-entry: "<gray>✦</gray> <white><skill></white> <dark_gray>·</dark_gray> <yellow><seconds>ѕ</yellow>"
+
+# ─────────────────────────── /unbreak (per-world build lock) ───────────────────────────
+unbreak:
+  enabled: "<prefix><green>Bᴜɪʟᴅ ʟᴏᴄᴋ <white>ᴏɴ</white> ꜰᴏʀ <gold><world></gold>. Nᴏ-ᴏɴᴇ ᴄᴀɴ ʙʀᴇᴀᴋ ᴏʀ ᴘʟᴀᴄᴇ ʙʟᴏᴄᴋѕ ᴛʜᴇʀᴇ.</green>"
+  disabled: "<prefix><yellow>Bᴜɪʟᴅ ʟᴏᴄᴋ <white>ᴏꜰꜰ</white> ꜰᴏʀ <gold><world></gold>. Bᴜɪʟᴅɪɴɢ ɪѕ ꜰʀᴇᴇ ᴀɢᴀɪɴ.</yellow>"
+  already-enabled: "<prefix><gray><world> ɪѕ ᴀʟʀᴇᴀᴅʏ ʟᴏᴄᴋᴇᴅ.</gray>"
+  already-disabled: "<prefix><gray><world> ɪѕ ᴀʟʀᴇᴀᴅʏ ᴜɴʟᴏᴄᴋᴇᴅ.</gray>"
+  unknown-world: "<prefix><red>Nᴏ ᴡᴏʀʟᴅ ɴᴀᴍᴇᴅ <white><world></white> ɪѕ ʟᴏᴀᴅᴇᴅ.</red>"
+  invalid-state: "<prefix><red>Uѕᴇ <white>on</white> ᴏʀ <white>off</white>, ɴᴏᴛ <white><input></white>.</red>"
+  list-header: "<gradient:#8CEE4F:#F7CE46>━━ Lᴏᴄᴋᴇᴅ Wᴏʀʟᴅѕ ━━</gradient>"
+  list-entry: "<gray>-</gray> <gold><world></gold>"
+  list-empty: "<prefix><gray>Nᴏ ᴡᴏʀʟᴅ ɪѕ ʟᴏᴄᴋᴇᴅ. Tʀʏ <yellow>/unbreak <world> on</yellow>.</gray>"
+
+# ─────────────────────────── Hoe tuning ───────────────────────────
+tune:
+  must-hold-hoe: "<prefix><red>Hᴏʟᴅ ᴀɴʏ ʜᴏᴇ ɪɴ ʏᴏᴜʀ ᴍᴀɪɴ ʜᴀɴᴅ ᴛᴏ ᴛᴜɴᴇ ɪᴛ.</red>"
+  invalid-fortune: "<prefix><red>Lᴇᴠᴇʟ ᴍᴜѕᴛ ʙᴇ ᴀ ɴᴜᴍʙᴇʀ ʙᴇᴛᴡᴇᴇɴ <white>1</white> ᴀɴᴅ <white><max></white>. Iᴛ ᴏɴʟʏ ѕᴄᴀʟᴇѕ ᴛʜᴇ ʙᴏɴᴜѕ, ɴᴇᴠᴇʀ ɢᴀᴛᴇѕ ᴛʜᴇ ʜᴀʀᴠᴇѕᴛ.</red>"
+  multi-hint: "<prefix><gray>Tɪᴘ: ᴄʜᴀɪɴ ᴀѕ ᴍᴀɴʏ ᴘᴀɪʀѕ ᴀѕ ʏᴏᴜ ʟɪᴋᴇ, ꜰᴏʀ ᴇxᴀᴍᴘʟᴇ <yellow>/farmtune wheat 1 carrots 2</yellow>.</gray>"
+  success: "<prefix><green>Yᴏᴜʀ ʜᴏᴇ ʜᴜᴍѕ ᴡɪᴛʜ ɴᴇᴡ ᴘᴏᴡᴇʀ, ɴᴏᴡ ʙᴏᴜɴᴅ ᴛᴏ <white><count></white> ᴄʀᴏᴘ(ѕ): <white><summary></white>.</green>"
+  cleared: "<prefix><yellow>Eᴠᴇʀʏ ʙɪɴᴅɪɴɢ ᴡᴀѕ ѕᴛʀɪᴘᴘᴇᴅ ꜰʀᴏᴍ ʏᴏᴜʀ ʜᴏᴇ.</yellow>"
+
+# ─────────────────────────── Crop display names ───────────────────────────
+crops:
+  invalid: "<prefix><red>Uɴᴋɴᴏᴡɴ ᴄʀᴏᴘ <white><input></white>. Aᴠᴀɪʟᴀʙʟᴇ: <yellow><available></yellow>.</red>"
+  # Soil names used by the "nothing found" hint when creating a region.
+  soils:
+    farmland: "ᴛɪʟʟᴇᴅ ꜰᴀʀᴍʟᴀɴᴅ"
+    soul_sand: "ѕᴏᴜʟ ѕᴀɴᴅ"
+    ground: "ɢʀᴀѕѕ ᴏʀ ᴅɪʀᴛ"
+  names:
+    wheat: "Wʜᴇᴀᴛ"
+    carrots: "Cᴀʀʀᴏᴛѕ"
+    potatoes: "Pᴏᴛᴀᴛᴏᴇѕ"
+    beetroots: "Bᴇᴇᴛʀᴏᴏᴛѕ"
+    nether_wart: "Nᴇᴛʜᴇʀ Wᴀʀᴛ"
+    sweet_berries: "Sᴡᴇᴇᴛ Bᴇʀʀɪᴇѕ"
+    melon: "Mᴇʟᴏɴ"
+    pumpkin: "Pᴜᴍᴘᴋɪɴ"
+    torchflower: "Tᴏʀᴄʜꜰʟᴏᴡᴇʀ"
+    dandelion: "Dᴀɴᴅᴇʟɪᴏɴ"
+    poppy: "Pᴏᴘᴘʏ"
+    blue_orchid: "Bʟᴜᴇ Oʀᴄʜɪᴅ"
+    allium: "Aʟʟɪᴜᴍ"
+    azure_bluet: "Aᴢᴜʀᴇ Bʟᴜᴇᴛ"
+    red_tulip: "Rᴇᴅ Tᴜʟɪᴘ"
+    orange_tulip: "Oʀᴀɴɢᴇ Tᴜʟɪᴘ"
+    white_tulip: "Wʜɪᴛᴇ Tᴜʟɪᴘ"
+    pink_tulip: "Pɪɴᴋ Tᴜʟɪᴘ"
+    oxeye_daisy: "Oxᴇʏᴇ Dᴀɪѕʏ"
+    cornflower: "Cᴏʀɴꜰʟᴏᴡᴇʀ"
+    lily_of_the_valley: "Lɪʟʏ ᴏꜰ ᴛʜᴇ Vᴀʟʟᴇʏ"
+    wither_rose: "Wɪᴛʜᴇʀ Rᴏѕᴇ"
+    open_eyeblossom: "Oᴘᴇɴ Eʏᴇʙʟᴏѕѕᴏᴍ"
+    closed_eyeblossom: "Cʟᴏѕᴇᴅ Eʏᴇʙʟᴏѕѕᴏᴍ"
+    sunflower: "Sᴜɴꜰʟᴏᴡᴇʀ"
+    lilac: "Lɪʟᴀᴄ"
+    rose_bush: "Rᴏѕᴇ Bᴜѕʜ"
+    peony: "Pᴇᴏɴʏ"
+    pitcher_plant: "Pɪᴛᴄʜᴇʀ Pʟᴀɴᴛ"
+
+# ─────────────────────────── Items (names and lore) ───────────────────────────
+# Item names use full RGB gradients, e.g.
+#   <bold><gradient:#8CEE4F:#F7CE46>My Item</gradient></bold>
+# Use <bold> rather than &l (both work, but tags nest cleanly inside gradients).
+# Classic codes like &a are still accepted anywhere for convenience.
+# Italics are forced OFF everywhere, and the plugin automatically inserts one
+# blank line between the item name and its lore.
+#
+# The hoe lore renders as a tight two-column table:
+#   Crop            Level
+#   Wheat           1
+#   Carrots         2
+# Column width is set by settings.lore-column-width in config.yml.
+items:
+  wand-name: "<bold><gradient:#8CEE4F:#F7CE46>Cᴜʟᴛɪᴠᴀᴛᴏʀ'ѕ Wᴀɴᴅ</gradient></bold>"
+  wand-lore:
+    - "<gray>Lᴇꜰᴛ-ᴄʟɪᴄᴋ <white>Pᴏѕ1</white></gray>"
+    - "<gray>Rɪɢʜᴛ-ᴄʟɪᴄᴋ <white>Pᴏѕ2</white></gray>"
+    - "<dark_gray>/farm create</dark_gray>"
+  farmblock-name: "<bold><gradient:#4CFF8A:#8CEE4F:#F7CE46><crop> Fᴀʀᴍ Bʟᴏᴄᴋ</gradient></bold>"
+  farmblock-lore:
+    - "<gray>Nᴇᴠᴇʀ ᴅʀɪᴇѕ <dark_gray>|</dark_gray> ᴛʀᴀᴍᴘʟᴇ-ᴘʀᴏᴏꜰ</gray>"
+    - "<gray>Rɪᴘᴇ <crop> ɪɴ <white>2ѕ</white></gray>"
+    - "<red>PᴠP ᴇɴᴀʙʟᴇᴅ ᴏɴ ᴛʜɪѕ ѕᴏɪʟ</red>"
+  farmblock-safe-name: "<bold><gradient:#4FC3FF:#8CEE4F><crop> Pᴇᴀᴄᴇ Sᴏɪʟ</gradient></bold>"
+  farmblock-safe-lore:
+    - "<gray>Nᴇᴠᴇʀ ᴅʀɪᴇѕ <dark_gray>|</dark_gray> ᴛʀᴀᴍᴘʟᴇ-ᴘʀᴏᴏꜰ</gray>"
+    - "<gray>Rɪᴘᴇ <crop> ɪɴ <white>2ѕ</white></gray>"
+    - "<aqua>Nᴏ PᴠP ᴡʜɪʟᴇ ѕᴛᴀɴᴅɪɴɢ ʜᴇʀᴇ</aqua>"
+  hoe-name: "<bold><gradient:#F7CE46:#FFE9A8:#8CEE4F>Hᴀʀᴠᴇѕᴛᴇʀ</gradient></bold> <dark_gray>[<count>]</dark_gray>"
+  hoe-column-crop: "Cʀᴏᴘ"
+  hoe-column-level: "Lᴇᴠᴇʟ"
+  hoe-lore-header: "<dark_gray><crop><level></dark_gray>"
+  hoe-lore-entry: "<gray><crop></gray><gradient:#F7CE46:#FFE9A8><level></gradient>"
+  chestwand-name: "<bold><gradient:#FFD14F:#FF3B3B><tier> Pᴀᴅ Wᴀɴᴅ</gradient></bold>"
+  chestwand-lore:
+    - "<gray>Rɪɢʜᴛ-ᴄʟɪᴄᴋ ᴀ ʙʟᴏᴄᴋ ᴛᴏ ᴍᴀʀᴋ ᴀ ᴘᴀᴅ</gray>"
+    - "<gray>Tɪᴇʀ <dark_gray>·</dark_gray> <white><tier></white></gray>"
+
+# ─────────────────────────── Titles ───────────────────────────
+titles:
+  region-created-title: "<gradient:#8CEE4F:#F7CE46>Fᴀʀᴍ Eѕᴛᴀʙʟɪѕʜᴇᴅ</gradient>"
+  region-created-sub: "<gray><name> ᴡɪᴛʜ <count> ѕᴏɪʟ ʙʟᴏᴄᴋѕ ʙᴏᴜɴᴅ ᴛᴏ <crop></gray>"
+
+# ─────────────────────────── Sounds ───────────────────────────
+# Format: SOUND_NAME:VOLUME:PITCH   (set a line to "" to silence it)
+# Keep these in UPPER_CASE, they are resolved against the server sound registry.
+sounds:
+  wand-select: "BLOCK_NOTE_BLOCK_PLING:0.7:1.6"
+  wand-given: "ENTITY_ITEM_PICKUP:0.8:1.2"
+  region-created: "ENTITY_PLAYER_LEVELUP:0.9:1.2"
+  region-deleted: "BLOCK_GRASS_BREAK:0.9:0.8"
+  error: "BLOCK_NOTE_BLOCK_BASS:0.9:0.5"
+  harvest-success: "BLOCK_CROP_BREAK:0.8:1.2"
+  harvest-denied: "ENTITY_VILLAGER_NO:0.8:1.0"
+  rare-harvest: "ENTITY_PLAYER_LEVELUP:1.0:1.6"
+  weather-candy: "ENTITY_ALLAY_AMBIENT_WITH_ITEM:1.0:1.5"
+  weather-radioactive: "BLOCK_SCULK_SHRIEKER_SHRIEK:1.0:0.8"
+  weather-snow: "ENTITY_PLAYER_HURT_FREEZE:1.0:1.0"
+  weather-lava: "BLOCK_LAVA_AMBIENT:1.0:0.8"
+  weather-natural: "WEATHER_RAIN:1.0:1.0"
+  pet-roll-tick: "UI_BUTTON_CLICK:0.5:1.5"
+  pet-roll-normal: "ENTITY_EXPERIENCE_ORB_PICKUP:1.0:1.0"
+  pet-roll-rare: "ENTITY_PLAYER_LEVELUP:1.0:1.3"
+  pet-roll-legendary: "UI_TOAST_CHALLENGE_COMPLETE:1.0:1.0"
+  pet-equip: "ENTITY_ITEM_PICKUP:0.6:1.4"
+  pet-sell: "ENTITY_EXPERIENCE_ORB_PICKUP:0.8:0.7"
+  pet-fuse-success: "BLOCK_ANVIL_USE:0.8:1.4"
+  pet-fuse-fail: "BLOCK_ANVIL_BREAK:0.8:0.8"
+  level-up: "ENTITY_PLAYER_LEVELUP:1.0:1.2"
+  rebirth: "UI_TOAST_CHALLENGE_COMPLETE:1.0:1.0"
+  card-use: "ENTITY_EXPERIENCE_ORB_PICKUP:1.0:1.4"
+  chest-incoming: "ENTITY_FIREWORK_ROCKET_LAUNCH:1.0:0.7"
+  chest-open: "BLOCK_CHEST_OPEN:1.0:1.2"
+  chest-jackpot: "UI_TOAST_CHALLENGE_COMPLETE:1.0:1.0"
+  block-placed: "BLOCK_GRASS_PLACE:0.9:1.0"
+  tune-success: "BLOCK_ENCHANTMENT_TABLE_USE:0.9:1.4"
+  reload: "UI_BUTTON_CLICK:0.8:1.2"
+  coin-drop: "ENTITY_EXPERIENCE_ORB_PICKUP:0.8:1.7"
+  gui-open: "BLOCK_ENDER_CHEST_OPEN:0.7:1.4"
+  gem-combined: "BLOCK_AMETHYST_BLOCK_RESONATE:1.0:1.6"
+  page-turn: "ITEM_BOOK_PAGE_TURN:0.8:1.2"
+  skill-upgrade: "ENTITY_PLAYER_LEVELUP:0.9:1.5"
+  skill-maxed: "UI_TOAST_CHALLENGE_COMPLETE:0.8:1.0"
+  daily-claim: "ENTITY_ITEM_PICKUP:0.9:1.5"
+  daily-milestone: "UI_TOAST_CHALLENGE_COMPLETE:0.9:1.2"
+  sell: "ENTITY_ITEM_PICKUP:0.8:1.8"
+  sell-bulk: "ENTITY_PLAYER_LEVELUP:0.8:1.8"
+  guardian-spawn: "ENTITY_ZOMBIE_AMBIENT:0.9:0.7"
+  guardian-slain: "ENTITY_PLAYER_LEVELUP:0.9:0.9"
+
+# ─────────────────────────── Farm Coins ───────────────────────────
+coins:
+  found: "<gradient:#F7CE46:#FFE9A8>+<amount> Fᴀʀᴍ Cᴏɪɴ</gradient> <dark_gray>|</dark_gray> <gray>Bᴀʟᴀɴᴄᴇ: <white><coins></white></gray>"
+  balance: "<prefix><gray><player> ʜᴏʟᴅѕ <gradient:#F7CE46:#FFE9A8><coins> Fᴀʀᴍ Cᴏɪɴ</gradient> <dark_gray>(ʟɪꜰᴇᴛɪᴍᴇ: <earned>)</dark_gray></gray>"
+  unknown-player: "<prefix><red>Nᴏ ꜰᴀʀᴍᴇʀ ɴᴀᴍᴇᴅ <white><player></white> ʜᴀѕ ᴇᴠᴇʀ ᴊᴏɪɴᴇᴅ.</red>"
+  invalid-amount: "<prefix><red><white><input></white> ɪѕ ɴᴏᴛ ᴀ ᴠᴀʟɪᴅ ᴄᴏɪɴ ᴀᴍᴏᴜɴᴛ.</red>"
+  give-sender: "<prefix><green>Mɪɴᴛᴇᴅ <white><amount></white> ᴄᴏɪɴ(ѕ) ꜰᴏʀ <white><player></white>. Nᴇᴡ ʙᴀʟᴀɴᴄᴇ: <white><balance></white>.</green>"
+  give-target: "<prefix><gradient:#F7CE46:#FFE9A8>+<amount> Fᴀʀᴍ Cᴏɪɴ</gradient> <gray>ɢʀᴀɴᴛᴇᴅ. Bᴀʟᴀɴᴄᴇ: <white><balance></white>.</gray>"
+  take-sender: "<prefix><yellow>Bᴜʀɴᴇᴅ <white><amount></white> ᴄᴏɪɴ(ѕ) ꜰʀᴏᴍ <white><player></white>. Nᴇᴡ ʙᴀʟᴀɴᴄᴇ: <white><balance></white>.</yellow>"
+  take-target: "<prefix><yellow>-<amount> Fᴀʀᴍ Cᴏɪɴ. Bᴀʟᴀɴᴄᴇ: <white><balance></white>.</yellow>"
+  set-sender: "<prefix><green>Sᴇᴛ <white><player></white>'ѕ ʙᴀʟᴀɴᴄᴇ ᴛᴏ <white><balance></white>.</green>"
+  set-target: "<prefix><gray>Yᴏᴜʀ ʙᴀʟᴀɴᴄᴇ ᴡᴀѕ ѕᴇᴛ ᴛᴏ <white><balance></white>.</gray>"
+
+# ─────────────────────────── Skills GUI ───────────────────────────
+# Progress bars, frame colours and every label live here.
+skills:
+  gui-title: "<dark_gray>❙ <gradient:#8CEE4F:#F7CE46>Fᴀʀᴍᴇʀ Sᴋɪʟʟѕ</gradient> <dark_gray>❙"
+  frame-material: "GRAY_STAINED_GLASS_PANE"
+  accent-material: "LIME_STAINED_GLASS_PANE"
+  wallet-material: "SUNFLOWER"
+  info-material: "KNOWLEDGE_BOOK"
+  bar-filled: "⬛"
+  bar-empty: "⬜"
+
+  wallet-name: "<bold><gradient:#F7CE46:#FFE9A8>Fᴀʀᴍ Cᴏɪɴ Pᴏᴜᴄʜ</gradient></bold>"
+  wallet-lore:
+    - "<gray>Bᴀʟᴀɴᴄᴇ <dark_gray>·</dark_gray> <gradient:#F7CE46:#FFE9A8><coins></gradient>"
+    - "<gray>Lɪꜰᴇᴛɪᴍᴇ <dark_gray>·</dark_gray> <white><earned></white>"
+    - "<gray>Mᴀѕᴛᴇʀʏ <dark_gray>·</dark_gray> <white><mastery></white><dark_gray>/<mastery_max></dark_gray>"
+
+  entry-name: "<bold><gradient:#8CEE4F:#F7CE46><skill></gradient></bold> <dark_gray>[<level>/<max>]</dark_gray>"
+  entry-bar: "<gradient:#8CEE4F:#F7CE46><bar></gradient>"
+  entry-perk: "<green>▲</green> <gray><perk></gray>"
+  entry-penalty: "<red>▼</red> <gray><penalty></gray>"
+  entry-desc: "<dark_gray><desc></dark_gray>"
+  entry-next: "<gray>Nᴇxᴛ <white><next></white> <dark_gray>·</dark_gray> <green><perk></green> <dark_gray>/</dark_gray> <red><penalty></red></gray>"
+  entry-cost: "<gray>Cᴏѕᴛ <dark_gray>·</dark_gray> <gradient:#F7CE46:#FFE9A8><cost> Fᴀʀᴍ Cᴏɪɴ</gradient>"
+  status-ready: "<green>▸ Cʟɪᴄᴋ ᴛᴏ ᴜᴘɢʀᴀᴅᴇ</green>"
+  status-locked: "<red>▸ Nᴏᴛ ᴇɴᴏᴜɢʜ ᴄᴏɪɴѕ</red>"
+  status-maxed: "<gradient:#F7CE46:#FFE9A8>★ Mᴀѕᴛᴇʀᴇᴅ</gradient>"
+
+  info-name: "<bold><gradient:#8CEE4F:#F7CE46>Hᴏᴡ Iᴛ Wᴏʀᴋѕ</gradient></bold>"
+  info-lore:
+    - "<gray>Hᴀʀᴠᴇѕᴛ ᴄʀᴏᴘѕ ᴛᴏ ᴇᴀʀɴ Fᴀʀᴍ Cᴏɪɴ"
+    - "<gray>Dʀᴏᴘ ᴄʜᴀɴᴄᴇ <dark_gray>·</dark_gray> <white><chance>%</white>"
+    - "<dark_gray>Rᴀʀᴇ ᴄʀᴏᴘѕ ᴘᴀʏ ѕᴇᴠᴇʀᴀʟ ʀᴏʟʟѕ"
+    - "<gray>Mᴀѕᴛᴇʀʏ <dark_gray>·</dark_gray> <white><mastery></white><dark_gray>/<mastery_max></dark_gray>"
+    - "<dark_gray>Eᴠᴇʀʏ ᴘᴇʀᴋ ᴄᴀʀʀɪᴇѕ ᴀ ᴘʀɪᴄᴇ"
+
+  names:
+    green_thumb: "Gʀᴇᴇɴ Tʜᴜᴍʙ"
+    bountiful_harvest: "Bᴏᴜɴᴛɪꜰᴜʟ Hᴀʀᴠᴇѕᴛ"
+    fortune_seeker: "Fᴏʀᴛᴜɴᴇ Sᴇᴇᴋᴇʀ"
+    midas_touch: "Mɪᴅᴀѕ Tᴏᴜᴄʜ"
+    eternal_bloom: "Eᴛᴇʀɴᴀʟ Bʟᴏᴏᴍ"
+    quick_learner: "Qᴜɪᴄᴋ Lᴇᴀʀɴᴇʀ"
+    iron_stomach: "Iʀᴏɴ Sᴛᴏᴍᴀᴄʜ"
+    market_savvy: "Mᴀʀᴋᴇᴛ Sᴀᴠᴠʏ"
+    storm_chaser: "Sᴛᴏʀᴍ Cʜᴀѕᴇʀ"
+    compound_interest: "Cᴏᴍᴘᴏᴜɴᴅ Iɴᴛᴇʀᴇѕᴛ"
+
+  # <value> is replaced with the computed number for that level.
+  perks:
+    green_thumb: "-<value> ᴛɪᴄᴋѕ ʀᴇɢʀᴏᴡᴛʜ"
+    bountiful_harvest: "+<value>% ʏɪᴇʟᴅ"
+    fortune_seeker: "+<value>% ᴍᴜᴛᴀᴛɪᴏɴ ᴏᴅᴅѕ"
+    midas_touch: "+<value>% ᴄᴏɪɴ ᴏᴅᴅѕ"
+    eternal_bloom: "+<value>ѕ ᴍᴜᴛᴀᴛɪᴏɴ ʟɪꜰᴇᴛɪᴍᴇ"
+    quick_learner: "+<value>% ꜰᴀʀᴍ xᴘ"
+    iron_stomach: "-<value>% ʜᴜɴɢᴇʀ ꜰʀᴏᴍ ꜰᴀʀᴍɪɴɢ"
+    market_savvy: "+<value>% ѕᴇʟʟ ᴘʀɪᴄᴇ"
+    storm_chaser: "+<value>% ʏɪᴇʟᴅ ɪɴ ᴡᴇᴀᴛʜᴇʀ"
+    compound_interest: "+<value>% ᴛᴏᴛᴀʟ ᴍᴜʟᴛɪᴘʟɪᴇʀ"
+  penalties:
+    green_thumb: "-<value>% ᴍᴜᴛᴀᴛɪᴏɴ ᴏᴅᴅѕ"
+    bountiful_harvest: "+<value> ᴇxʜᴀᴜѕᴛɪᴏɴ ᴘᴇʀ ʜᴀʀᴠᴇѕᴛ"
+    fortune_seeker: "+<value> ᴛɪᴄᴋѕ ʀᴇɢʀᴏᴡᴛʜ"
+    midas_touch: "-<value>% ʏɪᴇʟᴅ"
+    eternal_bloom: "-<value>% ʜᴀʀᴠᴇѕᴛ xᴘ"
+    quick_learner: "-<value>% ʏɪᴇʟᴅ"
+    iron_stomach: "-<value>% ᴄᴏɪɴ ᴏᴅᴅѕ"
+    market_savvy: "+<value> ᴛɪᴄᴋѕ ʀᴇɢʀᴏᴡᴛʜ"
+    storm_chaser: "-<value>% ʏɪᴇʟᴅ ɪɴ ᴄʟᴇᴀʀ ѕᴋɪᴇѕ"
+    compound_interest: "-<value>% ᴍᴜᴛᴀᴛɪᴏɴ ᴏᴅᴅѕ"
+  descriptions:
+    green_thumb: "Rᴜѕʜ ᴛʜᴇ ѕᴏɪʟ, ᴛʜɪɴ ᴛʜᴇ ᴍᴀɢɪᴄ"
+    bountiful_harvest: "Bɪɢɢᴇʀ ʜᴀᴜʟѕ, ʜᴜɴɢʀɪᴇʀ ᴡᴏʀᴋ"
+    fortune_seeker: "Cᴏᴜʀᴛ ʀᴀʀɪᴛʏ, ᴡᴀɪᴛ ʟᴏɴɢᴇʀ"
+    midas_touch: "Cᴏɪɴѕ ᴏᴠᴇʀ ᴄʀᴏᴘѕ"
+    eternal_bloom: "Mᴜᴛᴀᴛɪᴏɴѕ ʟɪɴɢᴇʀ, xᴘ ꜰᴀᴅᴇѕ"
+    quick_learner: "Lᴇᴠᴇʟ ꜰᴀѕᴛᴇʀ, ʜᴀʀᴠᴇѕᴛ ʟɪɢʜᴛᴇʀ"
+    iron_stomach: "Fᴀʀᴍ ᴀʟʟ ᴅᴀʏ, ѕᴋɪᴘ ᴛʜᴇ ѕɴᴀᴄᴋѕ"
+    market_savvy: "Bᴇᴛᴛᴇʀ ᴘʀɪᴄᴇѕ, ѕʟᴏᴡᴇʀ ꜰɪᴇʟᴅѕ"
+    storm_chaser: "Fᴇᴀѕᴛ ɪɴ ѕᴛᴏʀᴍѕ, ꜰᴀᴍɪɴᴇ ɪɴ ᴄᴀʟᴍ"
+    compound_interest: "Tʜᴇ ᴍᴜʟᴛɪᴘʟɪᴇʀ ɢʀᴏᴡѕ ᴏɴ ɪᴛѕᴇʟꜰ"
+
+  upgraded: "<prefix><green><skill></green> <gray>ʀᴇᴀᴄʜᴇᴅ ʟᴇᴠᴇʟ <white><level></white><dark_gray>/<max></dark_gray>. Bᴀʟᴀɴᴄᴇ: <white><coins></white>.</gray>"
+  already-maxed: "<prefix><yellow><skill> ɪѕ ᴀʟʀᴇᴀᴅʏ ᴍᴀѕᴛᴇʀᴇᴅ.</yellow>"
+  too-poor: "<prefix><red><skill> ɴᴇᴇᴅѕ <white><cost></white> ᴄᴏɪɴ(ѕ), ʏᴏᴜ ʜᴀᴠᴇ <white><coins></white>.</red>"
+
+# ─────────────────────────── Daily calendar (/daily) ───────────────────────────
+# One modest gift per day, twelve months of them. Resets at exactly 00:00.
+daily:
+  gui-title: "<dark_gray>❙ <gradient:#8CEE4F:#F7CE46>Dᴀɪʟʏ Rᴇᴡᴀʀᴅѕ</gradient> <dark_gray>· <month> ❙"
+  frame-material: "GRAY_STAINED_GLASS_PANE"
+  claimed-material: "LIME_STAINED_GLASS_PANE"
+  missed-material: "RED_STAINED_GLASS_PANE"
+  locked-material: "LIGHT_GRAY_STAINED_GLASS_PANE"
+  clock-material: "CLOCK"
+  streak-material: "NETHER_STAR"
+  info-material: "KNOWLEDGE_BOOK"
+  coin-material: "SUNFLOWER"
+
+  clock-name: "<bold><gradient:#F7CE46:#FFE9A8>Nᴇxᴛ Rᴇѕᴇᴛ ɪɴ <countdown></gradient></bold>"
+  clock-lore:
+    - "<gray>Tʜᴇ ᴄᴀʟᴇɴᴅᴀʀ ʀᴏʟʟѕ ᴀᴛ <white>00:00</white>"
+    - "<gray>Tɪᴍᴇᴢᴏɴᴇ <dark_gray>·</dark_gray> <white><zone></white>"
+    - "<dark_gray>Rᴇᴀʟ ᴡᴀʟʟ-ᴄʟᴏᴄᴋ ᴛɪᴍᴇ, ɴᴏ ᴅʀɪꜰᴛ"
+
+  streak-name: "<bold><gradient:#8CEE4F:#F7CE46><streak> Dᴀʏ Sᴛʀᴇᴀᴋ</gradient></bold>"
+  streak-lore:
+    - "<gray>Cᴜʀʀᴇɴᴛ ѕᴛʀᴇᴀᴋ <dark_gray>·</dark_gray> <white><streak></white>"
+    - "<gray>Tᴏᴛᴀʟ ᴄʟᴀɪᴍѕ <dark_gray>·</dark_gray> <white><total></white>"
+    - "<gray>Fᴀʀᴍ Cᴏɪɴ <dark_gray>·</dark_gray> <gradient:#F7CE46:#FFE9A8><coins></gradient>"
+
+  info-name: "<bold><gradient:#8CEE4F:#F7CE46>Tʜɪѕ Mᴏɴᴛʜ</gradient></bold>"
+  info-lore:
+    - "<gray>Cʟᴀɪᴍᴇᴅ <dark_gray>·</dark_gray> <white><claimed></white><dark_gray>/<days></dark_gray>"
+    - "<dark_gray>5 ᴄᴏɪɴ ᴇᴠᴇʀʏ ᴅᴀʏ"
+    - "<dark_gray>Dᴀʏ 10 <dark_gray>·</dark_gray> +5 ʙᴏɴᴜѕ"
+    - "<dark_gray>Dᴀʏ 20 <dark_gray>·</dark_gray> +10 ʙᴏɴᴜѕ"
+    - "<dark_gray>Dᴀʏ 30 <dark_gray>·</dark_gray> +15 ʙᴏɴᴜѕ"
+
+  day-name: "<bold><white>Dᴀʏ <day></white></bold>"
+  day-name-milestone: "<bold><gradient:#F7CE46:#FFE9A8>Dᴀʏ <day></gradient></bold>"
+  reward-coins: "<gray>Rᴇᴡᴀʀᴅ <dark_gray>·</dark_gray> <gradient:#F7CE46:#FFE9A8><coins> Fᴀʀᴍ Cᴏɪɴ</gradient>"
+  reward-bonus: "<gray>Bᴏɴᴜѕ <dark_gray>·</dark_gray> <green>+<bonus></green> <dark_gray>(ᴛᴏᴛᴀʟ <total>)</dark_gray>"
+  milestone-tag: "<gradient:#F7CE46:#FFE9A8>★ Mɪʟᴇѕᴛᴏɴᴇ ᴅᴀʏ</gradient>"
+  milestone-material: "GOLD_BLOCK"
+
+  state-claimed: "<green>✔ Aʟʀᴇᴀᴅʏ ᴄʟᴀɪᴍᴇᴅ</green>"
+  state-available: "<green>▸ Cʟɪᴄᴋ ᴛᴏ ᴄʟᴀɪᴍ</green>"
+  state-missed: "<red>✖ Mɪѕѕᴇᴅ</red>"
+  state-locked: "<dark_gray>🔒 Lᴏᴄᴋᴇᴅ</dark_gray>"
+
+  claimed: "<prefix><green>Dᴀʏ <white><day></white> ᴄʟᴀɪᴍᴇᴅ <dark_gray>·</dark_gray> <gradient:#F7CE46:#FFE9A8><reward> Fᴀʀᴍ Cᴏɪɴ</gradient> <dark_gray>(ѕᴛʀᴇᴀᴋ <streak>)</dark_gray></green>"
+  already-claimed: "<prefix><yellow>Aʟʀᴇᴀᴅʏ ᴄʟᴀɪᴍᴇᴅ ᴛᴏᴅᴀʏ. Nᴇxᴛ ɢɪꜰᴛ ɪɴ <white><countdown></white>.</yellow>"
+  locked: "<prefix><red>Dᴀʏ <white><day></white> ɪѕ ѕᴛɪʟʟ ʟᴏᴄᴋᴇᴅ. Nᴇxᴛ ʀᴇѕᴇᴛ ɪɴ <white><countdown></white>.</red>"
+  missed: "<prefix><red>Dᴀʏ <white><day></white> ʜᴀѕ ᴘᴀѕѕᴇᴅ, ᴛʜᴀᴛ ɢɪꜰᴛ ɪѕ ɢᴏɴᴇ.</red>"
+
+  months:
+    january: "Jᴀɴᴜᴀʀʏ"
+    february: "Fᴇʙʀᴜᴀʀʏ"
+    march: "Mᴀʀᴄʜ"
+    april: "Aᴘʀɪʟ"
+    may: "Mᴀʏ"
+    june: "Jᴜɴᴇ"
+    july: "Jᴜʟʏ"
+    august: "Aᴜɢᴜѕᴛ"
+    september: "Sᴇᴘᴛᴇᴍʙᴇʀ"
+    october: "Oᴄᴛᴏʙᴇʀ"
+    november: "Nᴏᴠᴇᴍʙᴇʀ"
+    december: "Dᴇᴄᴇᴍʙᴇʀ"
+
+# ─────────────────────────── Crop market (/sell) ───────────────────────────
+shop:
+  gui-title: "<dark_gray>❙ <gradient:#8CEE4F:#F7CE46>Cʀᴏᴘ Mᴀʀᴋᴇᴛ</gradient> <dark_gray>· <page>/<pages> ❙"
+  frame-material: "GRAY_STAINED_GLASS_PANE"
+  wallet-material: "SUNFLOWER"
+  info-material: "KNOWLEDGE_BOOK"
+  # Pagination arrows. 28 crops fit per page; the buttons only appear when
+  # there is actually another page to reach.
+  prev-material: "ARROW"
+  next-material: "ARROW"
+  prev-name: "<bold><gradient:#8CEE4F:#F7CE46>◀ Pʀᴇᴠɪᴏᴜѕ Pᴀɢᴇ</gradient></bold>"
+  prev-lore:
+    - "<gray>Gᴏ ʙᴀᴄᴋ ᴛᴏ ᴘᴀɢᴇ <white><page></white>"
+  next-name: "<bold><gradient:#F7CE46:#8CEE4F>Nᴇxᴛ Pᴀɢᴇ ▶</gradient></bold>"
+  next-lore:
+    - "<gray>Mᴏʀᴇ ᴄʀᴏᴘѕ ᴏɴ ᴛʜᴇ ɴᴇxᴛ ᴘᴀɢᴇ"
+
+  tiers:
+    farmland: "Sᴛᴀʀᴛᴇʀ"
+    flower: "Fʟᴏʀᴀʟ"
+    tall-flower: "Rᴀʀᴇ Fʟᴏʀᴀʟ"
+    nether: "Pʀᴇᴍɪᴜᴍ"
+
+  # Currency labels. <currency> resolves to whichever one the market is using:
+  # the Vault economy when a provider is installed, Farm Coins otherwise.
+  currency-vault: "$"
+  currency-coin: "Fᴀʀᴍ Cᴏɪɴ"
+
+  entry-name: "<bold><gradient:#8CEE4F:#F7CE46><crop></gradient></bold>"
+  entry-tier: "<gray>Tɪᴇʀ <dark_gray>·</dark_gray> <white><tier></white>"
+  entry-price: "<gray>Uɴɪᴛ ᴘʀɪᴄᴇ <dark_gray>·</dark_gray> <gradient:#F7CE46:#FFE9A8><price> <currency></gradient>"
+  entry-held: "<gray>Iɴ ʙᴀɢ <dark_gray>·</dark_gray> <white><held></white> <dark_gray>(ᴡᴏʀᴛʜ <value>)</dark_gray>"
+  entry-click: "<green>▸ Cʟɪᴄᴋ <dark_gray>·</dark_gray> ѕᴇʟʟ ᴏɴᴇ</green>"
+  entry-shift: "<green>▸ Sʜɪꜰᴛ-ᴄʟɪᴄᴋ <dark_gray>·</dark_gray> ѕᴇʟʟ ᴀʟʟ</green>"
+  entry-empty: "<dark_gray>Yᴏᴜ ᴄᴀʀʀʏ ɴᴏɴᴇ ᴏꜰ ᴛʜɪѕ</dark_gray>"
+
+  wallet-name: "<bold><gradient:#F7CE46:#FFE9A8>Bᴀʟᴀɴᴄᴇ <coins></gradient></bold>"
+  wallet-lore:
+    - "<gray>Yᴏᴜ ʜᴀᴠᴇ <dark_gray>·</dark_gray> <gradient:#F7CE46:#FFE9A8><coins></gradient>"
+    - "<gray>Pᴀɪᴅ ɪɴ <dark_gray>·</dark_gray> <white><currency></white>"
+    - "<gray>Bᴀɢ ᴠᴀʟᴜᴇ <dark_gray>·</dark_gray> <white><value></white>"
+  info-name: "<bold><gradient:#8CEE4F:#F7CE46>Mᴀʀᴋᴇᴛ Rᴜʟᴇѕ</gradient></bold> <dark_gray>[<page>/<pages>]</dark_gray>"
+  info-lore:
+    - "<gray>Eᴠᴇʀʏᴛʜɪɴɢ ʏᴏᴜ ᴄᴀʀʀʏ <dark_gray>·</dark_gray> <white><value></white>"
+    - "<gray>Cᴜʀʀᴇɴᴄʏ <dark_gray>·</dark_gray> <white><currency></white>"
+    - "<gray>Cʀᴏᴘѕ ʟɪѕᴛᴇᴅ <dark_gray>·</dark_gray> <white><crops></white>"
+    - "<dark_gray>Sᴛᴀʀᴛᴇʀ ᴄʀᴏᴘѕ ᴘᴀʏ ʟᴇᴀѕᴛ"
+    - "<dark_gray>Nᴇᴛʜᴇʀ Wᴀʀᴛ ᴘᴀʏѕ ᴍᴏѕᴛ"
+    - "<dark_gray>Tʀʏ <yellow>/sell all</yellow>"
+
+  sold: "<gradient:#F7CE46:#FFE9A8>+<coins></gradient> <dark_gray>|</dark_gray> <gray>ѕᴏʟᴅ <white><amount>x <crop></white></gray>"
+  sold-chat: "<prefix><green>Sᴏʟᴅ <white><amount>x <crop></white> ꜰᴏʀ <gradient:#F7CE46:#FFE9A8><coins></gradient><green>. Bᴀʟᴀɴᴄᴇ: <white><balance></white>.</green>"
+  sold-all: "<prefix><green>Lɪǫᴜɪᴅᴀᴛᴇᴅ <white><amount></white> ɪᴛᴇᴍ(ѕ) ꜰᴏʀ <gradient:#F7CE46:#FFE9A8><coins></gradient><green>. Bᴀʟᴀɴᴄᴇ: <white><balance></white>.</green>"
+  nothing-to-sell: "<red>[!]</red> <gray>Yᴏᴜ ᴄᴀʀʀʏ ɴᴏ <white><crop></white>.</gray>"
+  nothing-to-sell-chat: "<prefix><red>Yᴏᴜ ᴄᴀʀʀʏ ɴᴏ <white><crop></white>.</red>"
+  nothing-at-all: "<prefix><red>Yᴏᴜʀ ʙᴀɢ ʜᴏʟᴅѕ ɴᴏᴛʜɪɴɢ ᴛʜᴇ ᴍᴀʀᴋᴇᴛ ᴡᴀɴᴛѕ.</red>"
+  disabled: "<prefix><red>Tʜᴇ ᴄʀᴏᴘ ᴍᴀʀᴋᴇᴛ ɪѕ ᴄʟᴏѕᴇᴅ.</red>"
+
+# ─────────────────────────── Farmer Guardians ───────────────────────────
+guardian:
+  # Floating nameplate — line 1 is the name, line 2 is the live health meter.
+  # Both render with a text shadow on a fully transparent background.
+  name: "<gradient:#FF8A4F:#F7CE46>Fᴀʀᴍ Wᴀʀᴅᴇɴ</gradient> <dark_gray>[Lᴠ.<level>]</dark_gray>"
+  nameplate-health: "<red>❤</red> <white><health></white><dark_gray>/<max></dark_gray> <green><bar></green>"
+  bar-filled: "┃"
+  bar-empty: "<dark_gray>┃</dark_gray>"
+  drop-name: "<bold><gradient:#F7CE46:#FFE9A8>Wᴀʀᴅᴇɴ Eѕѕᴇɴᴄᴇ</gradient></bold> <dark_gray>[Lᴠ.<level>]</dark_gray>"
+  drop-lore:
+    - "<gray>Hᴀʀᴠᴇѕᴛᴇᴅ ꜰʀᴏᴍ ᴀ Lᴠ.<level> ᴡᴀʀᴅᴇɴ</gray>"
+    - "<dark_gray>A ᴄʀᴀꜰᴛɪɴɢ ɪɴɢʀᴇᴅɪᴇɴᴛ</dark_gray>"
+  egg-name: "<bold><gradient:#FF8A4F:#F7CE46>Wᴀʀᴅᴇɴ Eɢɢ</gradient></bold> <dark_gray>[Lᴠ.<level>]</dark_gray>"
+  egg-lore:
+    - "<gray>Hᴇᴀʟᴛʜ <dark_gray>·</dark_gray> <white><health></white>"
+    - "<gray>Dᴀᴍᴀɢᴇ <dark_gray>·</dark_gray> <white><damage></white>"
+    - "<green>▸ Rɪɢʜᴛ-ᴄʟɪᴄᴋ ᴀ ʙʟᴏᴄᴋ ᴛᴏ ᴅᴇᴘʟᴏʏ</green>"
+  egg-given: "<prefix><green>Rᴇᴄᴇɪᴠᴇᴅ <white><amount>x</white> Wᴀʀᴅᴇɴ Eɢɢ <dark_gray>[Lᴠ.<level>]</dark_gray>.</green>"
+  egg-used: "<prefix><green>A Lᴠ.<level> Fᴀʀᴍ Wᴀʀᴅᴇɴ ѕᴛᴇᴘѕ ᴏɴᴛᴏ ᴛʜᴇ ꜰɪᴇʟᴅ.</green>"
+  slain: "<green>✔ Wᴀʀᴅᴇɴ Lᴠ.<level> ᴅᴇꜰᴇᴀᴛᴇᴅ</green> <dark_gray>|</dark_gray> <gray>ᴇѕѕᴇɴᴄᴇ ᴄʟᴀɪᴍᴇᴅ</gray>"
+  invalid-level: "<prefix><red><white><input></white> ɪѕ ɴᴏᴛ ᴀ ᴠᴀʟɪᴅ ʟᴇᴠᴇʟ. Uѕᴇ <white>1</white> ᴛᴏ <white><max></white>.</red>"
+  post-created: "<prefix><green>Pᴀᴛʀᴏʟ ᴘᴏѕᴛ <gold><id></gold> ѕᴇᴛ ᴀᴛ <white><location></white> <dark_gray>(Lᴠ.<level>, ʀᴀᴅɪᴜѕ <radius>)</dark_gray>.</green>"
+  post-removed: "<prefix><green>Pᴀᴛʀᴏʟ ᴘᴏѕᴛ <gold><id></gold> ʀᴇᴍᴏᴠᴇᴅ.</green>"
+  post-not-found: "<prefix><red>Nᴏ ᴘᴀᴛʀᴏʟ ᴘᴏѕᴛ ɴᴀᴍᴇᴅ <white><id></white>.</red>"
+  post-list-header: "<gradient:#FF8A4F:#F7CE46>━━ Pᴀᴛʀᴏʟ Pᴏѕᴛѕ ━━</gradient>"
+  post-list-entry: "<gray>-</gray> <gold><id></gold> <dark_gray>|</dark_gray> <white>Lᴠ.<level></white> <dark_gray>|</dark_gray> <gray><location></gray>"
+  post-list-empty: "<prefix><gray>Nᴏ ᴘᴀᴛʀᴏʟ ᴘᴏѕᴛѕ ʜᴀᴠᴇ ʙᴇᴇɴ ѕᴇᴛ.</gray>"
+
+
+# ─────────────────────────── Levels, multiplier, rebirth ───────────────────────────
+progression:
+  kind-permanent: "Pᴇʀᴍᴀɴᴇɴᴛ"
+  kind-temporary: "Nᴏɴ-ᴘᴇʀᴍᴀɴᴇɴᴛ"
+  level-up: "<prefix><gradient:#8CEE4F:#F7CE46>Lᴇᴠᴇʟ <level></gradient> <gray>ʀᴇᴀᴄʜᴇᴅ — ʏᴏᴜʀ ᴍᴜʟᴛɪᴘʟɪᴇʀ ɪѕ ɴᴏᴡ <white>x<multiplier></white>.</gray>"
+  level-up-title: "<gradient:#8CEE4F:#F7CE46>Lᴇᴠᴇʟ <level></gradient>"
+  level-up-subtitle: "<gray>Mᴜʟᴛɪᴘʟɪᴇʀ <white>x<multiplier></white></gray>"
+  max-level: "<prefix><gradient:#F7CE46:#FFE9A8>Lᴇᴠᴇʟ <max> — ᴍᴀxɪᴍᴜᴍ!</gradient> <gray>Tʏᴘᴇ <white>/rebirth</white> ᴛᴏ ʙᴇ ʀᴇʙᴏʀɴ. Mᴜʟᴛɪᴘʟɪᴇʀ <white>x<multiplier></white>.</gray>"
+  rebirth-set-sender: "<prefix><gray>Sᴇᴛ <white><player></white> ᴛᴏ <white><amount></white> ʀᴇʙɪʀᴛʜ(ѕ) — ᴍᴜʟᴛɪᴘʟɪᴇʀ <white>x<multiplier></white>.</gray>"
+  rebirth-set-target: "<prefix><gray>Yᴏᴜʀ ʀᴇʙɪʀᴛʜѕ ᴀʀᴇ ɴᴏᴡ <white><amount></white> — ᴍᴜʟᴛɪᴘʟɪᴇʀ <white>x<multiplier></white>.</gray>"
+  multiplier-set-sender: "<prefix><gray>Sᴇᴛ <white><player></white><gray>'ѕ</gray> <white><kind></white> ᴍᴜʟᴛɪᴘʟɪᴇʀ ᴛᴏ <white><amount></white> — ᴛᴏᴛᴀʟ <white>x<multiplier></white>.</gray>"
+  multiplier-set-target: "<prefix><gray>Yᴏᴜʀ <white><kind></white> ᴍᴜʟᴛɪᴘʟɪᴇʀ ɪѕ ɴᴏᴡ <white><amount></white> — ᴛᴏᴛᴀʟ <white>x<multiplier></white>.</gray>"
+  card-given-sender: "<prefix><gray>Gᴀᴠᴇ <white><player></white> ᴀ <white><kind></white> ᴄᴀʀᴅ ᴡᴏʀᴛʜ <white><amount></white>.</gray>"
+  card-received: "<prefix><gray>Yᴏᴜ ʀᴇᴄᴇɪᴠᴇᴅ ᴀ <white><kind></white> ᴍᴜʟᴛɪᴘʟɪᴇʀ ᴄᴀʀᴅ ᴡᴏʀᴛʜ <white><amount></white>. Rɪɢʜᴛ-ᴄʟɪᴄᴋ ɪᴛ ᴛᴏ ᴜѕᴇ.</gray>"
+  card-used: "<prefix><green>+<amount></green> <white><kind></white> ᴍᴜʟᴛɪᴘʟɪᴇʀ <dark_gray>·</dark_gray> <gray>ᴛᴏᴛᴀʟ <white>x<multiplier></white></gray>"
+  card-offline: "<prefix><red>A ᴄᴀʀᴅ ᴄᴀɴ ᴏɴʟʏ ʙᴇ ʜᴀɴᴅᴇᴅ ᴛᴏ ᴀɴ ᴏɴʟɪɴᴇ ᴘʟᴀʏᴇʀ — <white><player></white> ɪѕ ɴᴏᴛ ᴏɴʟɪɴᴇ.</red>"
+
+rebirth:
+  payment-failed: "<prefix><red>The economy provider refused the reset. Your level and Farm Coins were not reset.</red>"
+  gui-title: "<dark_gray>❙ <gradient:#F7CE46:#8CEE4F>Rᴇʙɪʀᴛʜ</gradient> <dark_gray>❙"
+  button-material-ready: "NETHER_STAR"
+  button-material-locked: "BARRIER"
+  button-name-ready: "<bold><gradient:#F7CE46:#FFE9A8>Bᴇ Rᴇʙᴏʀɴ</gradient></bold>"
+  button-name-locked: "<bold><red>Rᴇʙɪʀᴛʜ Lᴏᴄᴋᴇᴅ</red></bold>"
+  success: "<prefix><gradient:#F7CE46:#8CEE4F>Yᴏᴜ ᴡᴇʀᴇ ʀᴇʙᴏʀɴ!</gradient> <gray>Rᴇʙɪʀᴛʜ <white>#<count></white><gray> — ᴘᴇʀᴍᴀɴᴇɴᴛ ᴍᴜʟᴛɪᴘʟɪᴇʀ +<bonus>, ɴᴏᴡ <white>x<multiplier></white>.</gray>"
+  title: "<gradient:#F7CE46:#8CEE4F>Rᴇʙᴏʀɴ</gradient>"
+  subtitle: "<gray>Rᴇʙɪʀᴛʜ <white>#<count></white> <dark_gray>·</dark_gray> <white>x<multiplier></white></gray>"
+  not-ready: "<prefix><red>Yᴏᴜ ᴄᴀɴɴᴏᴛ ʙᴇ ʀᴇʙᴏʀɴ ʏᴇᴛ:</red> <level_mark> <gray>Lᴇᴠᴇʟ</gray> <white><level>/<required></white> <money_mark> <gray>Mᴏɴᴇʏ</gray> <white><money>/<required_money></white> <coins_mark> <gray>Fᴀʀᴍ Cᴏɪɴѕ</gray> <white><coins>/<required_coins></white>"
+  broadcast: "<prefix><gradient:#F7CE46:#8CEE4F><player></gradient> <gray>ᴡᴀѕ ʀᴇʙᴏʀɴ <white>(#<count>)</white>.</gray>"
+  button-lore-ready:
+    - "<gray>Rᴇǫᴜɪʀᴇᴍᴇɴᴛѕ</gray>"
+    - "<level_mark> <gray>Lᴇᴠᴇʟ</gray> <white><level></white><dark_gray>/<required></dark_gray>"
+    - "<money_mark> <gray>Mᴏɴᴇʏ</gray> <white><money></white><dark_gray>/<required_money></dark_gray>"
+    - "<coins_mark> <gray>Fᴀʀᴍ Cᴏɪɴѕ</gray> <white><coins></white><dark_gray>/<required_coins></dark_gray>"
+    - ""
+    - "<red>▼</red> <gray>Rᴇѕᴇᴛѕ ᴍᴏɴᴇʏ, Fᴀʀᴍ Cᴏɪɴѕ, ʟᴇᴠᴇʟ ᴀɴᴅ ᴛʜᴇ ɴᴏɴ-ᴘᴇʀᴍᴀɴᴇɴᴛ ᴍᴜʟᴛɪᴘʟɪᴇʀ</gray>"
+    - "<green>▲</green> <gray>Kᴇᴇᴘѕ ʏᴏᴜʀ ᴘᴇʀᴍᴀɴᴇɴᴛ ᴍᴜʟᴛɪᴘʟɪᴇʀ, ѕᴋɪʟʟѕ, ᴘᴇᴛѕ ᴀɴᴅ ʀᴇʙɪʀᴛʜѕ</gray>"
+    - "<gold>★</gold> <gray>Gᴀɪɴ +<bonus> ᴘᴇʀᴍᴀɴᴇɴᴛ ᴍᴜʟᴛɪᴘʟɪᴇʀ</gray>"
+    - ""
+    - "<gray>Mᴜʟᴛɪᴘʟɪᴇʀ <white>x<multiplier></white> <dark_gray>→</dark_gray> <gradient:#F7CE46:#FFE9A8>x<after></gradient>"
+    - ""
+    - "<green>▸ Cʟɪᴄᴋ ᴛᴏ ʙᴇ ʀᴇʙᴏʀɴ</green>"
+  button-lore-locked:
+    - "<gray>Rᴇǫᴜɪʀᴇᴍᴇɴᴛѕ</gray>"
+    - "<level_mark> <gray>Lᴇᴠᴇʟ</gray> <white><level></white><dark_gray>/<required></dark_gray>"
+    - "<money_mark> <gray>Mᴏɴᴇʏ</gray> <white><money></white><dark_gray>/<required_money></dark_gray>"
+    - "<coins_mark> <gray>Fᴀʀᴍ Cᴏɪɴѕ</gray> <white><coins></white><dark_gray>/<required_coins></dark_gray>"
+    - ""
+    - "<gray>Mᴇᴇᴛ ᴀʟʟ ᴛʜʀᴇᴇ ᴛᴏ ᴜɴʟᴏᴄᴋ ᴀ ʀᴇʙɪʀᴛʜ.</gray>"
+    - "<gray>Eᴠᴇʀʏ ʀᴇʙɪʀᴛʜ ᴀᴅᴅѕ +<bonus> ᴛᴏ ʏᴏᴜʀ ᴘᴇʀᴍᴀɴᴇɴᴛ ᴍᴜʟᴛɪᴘʟɪᴇʀ.</gray>"
+    - ""
+    - "<red>▸ Nᴏᴛ ʀᴇᴀᴅʏ ʏᴇᴛ</red>"
+
+cards:
+  name-permanent: "<bold><gradient:#F7CE46:#FFE9A8>Mᴜʟᴛɪᴘʟɪᴇʀ Cᴀʀᴅ</gradient></bold> <dark_gray>[<white>+<amount></white>]</dark_gray>"
+  name-temporary: "<bold><gradient:#4FC3FF:#8CEE4F>Tᴇᴍᴘᴏʀᴀʀʏ Mᴜʟᴛɪᴘʟɪᴇʀ Cᴀʀᴅ</gradient></bold> <dark_gray>[<white>+<amount></white>]</dark_gray>"
+  lore-permanent:
+    - "<gray>Aᴅᴅѕ <white>+<amount></white> ᴛᴏ ʏᴏᴜʀ <gold>ᴘᴇʀᴍᴀɴᴇɴᴛ</gold> ᴍᴜʟᴛɪᴘʟɪᴇʀ.</gray>"
+    - "<dark_gray>A ʀᴇʙɪʀᴛʜ ᴅᴏᴇѕ ɴᴏᴛ ʀᴇᴍᴏᴠᴇ ɪᴛ.</dark_gray>"
+    - ""
+    - "<green>▸ Rɪɢʜᴛ-ᴄʟɪᴄᴋ ᴛᴏ ᴜѕᴇ</green>"
+  lore-temporary:
+    - "<gray>Aᴅᴅѕ <white>+<amount></white> ᴛᴏ ʏᴏᴜʀ <aqua>ɴᴏɴ-ᴘᴇʀᴍᴀɴᴇɴᴛ</aqua> ᴍᴜʟᴛɪᴘʟɪᴇʀ.</gray>"
+    - "<dark_gray>A ʀᴇʙɪʀᴛʜ ᴡɪᴘᴇѕ ɪᴛ.</dark_gray>"
+    - ""
+    - "<green>▸ Rɪɢʜᴛ-ᴄʟɪᴄᴋ ᴛᴏ ᴜѕᴇ</green>"
+
+
+# ─────────────────────────── Pets ───────────────────────────
+pets:
+  crate-batch-name: "<gold>Open <mode></gold> <gray>(<amount> pets)</gray>"
+  crate-batch-lore:
+    - "<gray>Cost: <gold><cost> Farm Coins</gold></gray>"
+    - "<gray>Needs <amount> free pet storage slots.</gray>"
+    - "<green>Click to open <amount> pets. Press Shift to skip the animation.</green>"
+  roll-skip-hint: "<yellow>Press Shift to skip. Your pets are already in /petinv.</yellow>"
+  names:
+    chick: "Cʜɪᴄᴋ"
+    piglet: "Pɪɢʟᴇᴛ"
+    fox: "Fᴏx"
+    unicorn: "Uɴɪᴄᴏʀɴ"
+    bee: "Bᴇᴇ"
+    mooshroom: "Mᴏᴏѕʜʀᴏᴏᴍ"
+    panda: "Pᴀɴᴅᴀ"
+    dragon: "Eᴍʙᴇʀ Dʀᴀɢᴏɴ"
+  # How a pet's name is drawn on each line.
+  display-normal: "<white><name></white>"
+  display-golden: "<gradient:#FFD14F:#FFF2A6>★ <name></gradient>"
+  display-rainbow: "<rainbow>✦ <name></rainbow>"
+  tiers:
+    normal: "<white>Nᴏʀᴍᴀʟ</white>"
+    golden: "<gold>Gᴏʟᴅᴇɴ</gold>"
+    rainbow: "<rainbow>Rᴀɪɴʙᴏᴡ</rainbow>"
+  rarities:
+    normal: "<gray>Nᴏʀᴍᴀʟ</gray>"
+    rare: "<aqua>Rᴀʀᴇ</aqua>"
+    legendary: "<gold>Lᴇɢᴇɴᴅᴀʀʏ</gold>"
+  maps:
+    map1: "Mᴀᴘ 1 — Mᴇᴀᴅᴏᴡ"
+    map2: "Mᴀᴘ 2 — Dᴇᴇᴘᴡᴏᴏᴅѕ"
+  effects:
+    speed: "Sᴘᴇᴇᴅ"
+    night_vision: "Nɪɢʜᴛ Vɪѕɪᴏɴ"
+    jump_boost: "Jᴜᴍᴘ Bᴏᴏѕᴛ"
+    absorption: "Aʙѕᴏʀᴘᴛɪᴏɴ"
+    regeneration: "Rᴇɢᴇɴᴇʀᴀᴛɪᴏɴ"
+    health_boost: "Hᴇᴀʟᴛʜ Bᴏᴏѕᴛ"
+    water_breathing: "Wᴀᴛᴇʀ Bʀᴇᴀᴛʜɪɴɢ"
+    resistance: "Rᴇѕɪѕᴛᴀɴᴄᴇ"
+    strength: "Sᴛʀᴇɴɢᴛʜ"
+    fire_resistance: "Fɪʀᴇ Rᴇѕɪѕᴛᴀɴᴄᴇ"
+  lore-header: "<rarity> <dark_gray>·</dark_gray> <tier>"
+  lore-map: "<dark_gray>Fᴏᴜɴᴅ ɪɴ <map></dark_gray>"
+  lore-multiplier: "<green>▲</green> <gray>Mᴜʟᴛɪᴘʟɪᴇʀ</gray> <green>+<multiplier></green>"
+  lore-effect: "<aqua>◆</aqua> <gray><effect> <level></gray>"
+  lore-value: "<gray>Sᴇʟʟѕ ꜰᴏʀ</gray> <gradient:#F7CE46:#FFE9A8><value> Fᴀʀᴍ Cᴏɪɴ</gradient>"
+  lore-equipped: "<green>✔ Eǫᴜɪᴘᴘᴇᴅ</green>"
+  lore-locked: "<yellow>◈ Lᴏᴄᴋᴇᴅ</yellow>"
+  lore-chance: "<gray>Cʜᴀɴᴄᴇ</gray> <dark_gray>·</dark_gray> <yellow><chance>%</yellow>"
+  hint-inventory:
+    - "<yellow>Lᴇꜰᴛ-ᴄʟɪᴄᴋ</yellow> <gray>ᴇǫᴜɪᴘ ᴏʀ ᴜɴᴇǫᴜɪᴘ</gray>"
+    - "<yellow>Rɪɢʜᴛ-ᴄʟɪᴄᴋ</yellow> <gray>ѕᴇʟʟ</gray>"
+    - "<yellow>Shift + left-click</yellow> <gray>Withdraw as a tradeable head</gray>"
+    - "<yellow>Shift + right-click</yellow> <gray>Lock / unlock</gray>"
+  hint-inventory-v2:
+    - "<yellow>Left-click</yellow> <gray>Equip / unequip</gray>"
+    - "<yellow>Right-click</yellow> <gray>Sell for Farm Coins</gray>"
+    - "<yellow>Shift + left-click</yellow> <gray>Withdraw as a head item</gray>"
+    - "<yellow>Shift + right-click</yellow> <gray>Lock / unlock</gray>"
+  portable-lore:
+    - "<gold>Tradeable pet</gold> <dark_gray>#<serial></dark_gray>"
+    - "<gray>Give, trade or sell this head to another player.</gray>"
+    - "<green>Right-click in your main hand to add it to /petinv.</green>"
+    - "<dark_gray>One pet per serial. Cannot be placed as a block.</dark_gray>"
+  portable-withdrawn: "<prefix><green>Withdrew <pet> as a head item. You can trade it; right-click to store it again.</green>"
+  portable-deposited: "<prefix><green>Added <pet> to /petinv.</green>"
+  portable-locked: "<prefix><red>This pet is locked. Shift + right-click it in /petinv to unlock first.</red>"
+  portable-equipped: "<prefix><red>Unequip this pet before withdrawing it.</red>"
+  portable-inventory-full: "<prefix><red>Your bag is full. Free one storage slot; the pet was not withdrawn.</red>"
+  portable-storage-full: "<prefix><red>Your 50-pet storage is full. This head has not been consumed.</red>"
+  portable-invalid: "<prefix><red>This pet receipt is invalid or already used. Copied heads cannot create more pets.</red>"
+  portable-missing: "<prefix><red>This pet is no longer in your storage. Reopen /petinv.</red>"
+  portable-save-failed: "<prefix><red>Could not safely save the transfer. Nothing was transferred; contact an administrator.</red>"
+
+  # ── crate ──
+  crate-title: "<gradient:#F7CE46:#8CEE4F>❖</gradient> <gradient:#8CEE4F:#F7CE46><map></gradient>"
+  crate-info-name: "<bold><gradient:#8CEE4F:#F7CE46><map></gradient></bold>"
+  crate-roll-name: "<bold><gradient:#F7CE46:#FFE9A8>Oᴘᴇɴ ᴛʜᴇ ᴄʀᴀᴛᴇ</gradient></bold>"
+  crate-stats-name: "<bold><gradient:#F7CE46:#FFE9A8>Yᴏᴜʀ ᴘᴇᴛѕ</gradient></bold>"
+  crate-state-ready: "<green>▸ Cʟɪᴄᴋ ᴛᴏ ʀᴏʟʟ — ᴛʜᴇ ᴠɪᴇᴡ ʟᴏᴄᴋѕ ᴡʜɪʟᴇ ɪᴛ ѕᴘɪɴѕ</green>"
+  crate-state-rebirth: "<red>▸ Nᴇᴇᴅѕ <white><required></white> ʀᴇʙɪʀᴛʜ(ѕ) — ʏᴏᴜ ʜᴀᴠᴇ <white><rebirths></white></red>"
+  crate-state-poor: "<red>▸ Nᴏᴛ ᴇɴᴏᴜɢʜ Fᴀʀᴍ Cᴏɪɴѕ</red>"
+  crate-state-full: "<red>▸ Yᴏᴜʀ ᴘᴇᴛ ѕᴛᴏʀᴀɢᴇ ɪѕ ꜰᴜʟʟ — ѕᴇʟʟ ᴏʀ ꜰᴜѕᴇ ѕᴏᴍᴇ ꜰɪʀѕᴛ</red>"
+  crate-info-lore:
+    - "<gray>Nᴏʀᴍᴀʟ</gray> <dark_gray>·</dark_gray> <white><normal>%</white>"
+    - "<aqua>Rᴀʀᴇ</aqua> <dark_gray>·</dark_gray> <white><rare>%</white>"
+    - "<gold>Lᴇɢᴇɴᴅᴀʀʏ</gold> <dark_gray>·</dark_gray> <white><legendary>%</white>"
+    - ""
+    - "<gray>A ᴘᴇᴛ ᴄᴀɴ ʟᴀɴᴅ ᴀʟʀᴇᴀᴅʏ ᴏɴ ᴀ ʙᴇᴛᴛᴇʀ ʟɪɴᴇ:</gray>"
+    - "<gold>Gᴏʟᴅᴇɴ</gold> <white><golden>%</white> <dark_gray>·</dark_gray> <rainbow>Rᴀɪɴʙᴏᴡ</rainbow> <white><rainbow>%</white>"
+  crate-roll-lore:
+    - "<gray>Cᴏѕᴛ</gray> <dark_gray>·</dark_gray> <gradient:#F7CE46:#FFE9A8><cost> Fᴀʀᴍ Cᴏɪɴ</gradient>"
+    - "<gray>Yᴏᴜ ʜᴀᴠᴇ</gray> <dark_gray>·</dark_gray> <white><coins></white>"
+    - "<gray>Pɪᴛʏ</gray> <dark_gray>·</dark_gray> <white><pity></white><dark_gray>/<pity_max></dark_gray> <dark_gray>(ᴀ ʟᴇɢᴇɴᴅᴀʀʏ ɪѕ ɢᴜᴀʀᴀɴᴛᴇᴇᴅ ᴀᴛ ᴛʜᴇ ᴇɴᴅ)</dark_gray>"
+  crate-stats-lore:
+    - "<gray>Pᴇᴛѕ</gray> <dark_gray>·</dark_gray> <white><count></white><dark_gray>/<max></dark_gray>"
+    - "<gray>Rᴏʟʟѕ ѕᴏ ꜰᴀʀ</gray> <dark_gray>·</dark_gray> <white><rolls></white>"
+    - "<gray>Cᴏʟʟᴇᴄᴛɪᴏɴ</gray> <dark_gray>·</dark_gray> <white><index></white>"
+
+  # ── the roll cutscene ──
+  roll-pointer: "<gold>▼</gold>"
+  roll-banner: "<gradient:#8CEE4F:#F7CE46><map></gradient>"
+  roll-label: "<pet>"
+  roll-busy: "<prefix><yellow>Yᴏᴜ ᴀʀᴇ ᴀʟʀᴇᴀᴅʏ ᴏᴘᴇɴɪɴɢ ᴀ ᴄʀᴀᴛᴇ.</yellow>"
+  roll-need-rebirth: "<prefix><red>Tʜɪѕ ᴄʀᴀᴛᴇ ɴᴇᴇᴅѕ <white><required></white> ʀᴇʙɪʀᴛʜ(ѕ) — ʏᴏᴜ ʜᴀᴠᴇ <white><rebirths></white>.</red>"
+  roll-too-poor: "<prefix><red>Yᴏᴜ ɴᴇᴇᴅ <white><cost></white> Fᴀʀᴍ Cᴏɪɴѕ — ʏᴏᴜ ʜᴀᴠᴇ <white><coins></white>.</red>"
+  roll-full: "<prefix><red>Yᴏᴜʀ ᴘᴇᴛ ѕᴛᴏʀᴀɢᴇ ɪѕ ꜰᴜʟʟ (<white><max></white>). Sᴇʟʟ ᴏʀ ꜰᴜѕᴇ ᴀ ᴘᴇᴛ ꜰɪʀѕᴛ.</red>"
+  roll-title-normal: "<white>Pᴇᴛ ꜰᴏᴜɴᴅ!</white>"
+  roll-title-rare: "<aqua>★ Rᴀʀᴇ ᴘᴇᴛ! ★</aqua>"
+  roll-title-legendary: "<gradient:#F7CE46:#FF7AD9>✦ LEGENDARY ✦</gradient>"
+  roll-subtitle: "<pet> <dark_gray>·</dark_gray> <gray>+<multiplier> ᴍᴜʟᴛɪᴘʟɪᴇʀ</gray>"
+  roll-result: "<prefix><gray>Yᴏᴜ ɢᴏᴛ</gray> <pet> <dark_gray>(<rarity>)</dark_gray><gray> — +<multiplier> ᴍᴜʟᴛɪᴘʟɪᴇʀ, ᴡᴏʀᴛʜ <value> ᴄᴏɪɴѕ. Pᴇᴛѕ: <white><count>/<max></white>.</gray>"
+  roll-broadcast: "<prefix><gradient:#F7CE46:#FF7AD9><player></gradient> <gray>ᴊᴜѕᴛ ᴏᴘᴇɴᴇᴅ ᴀ ᴄʀᴀᴛᴇ ᴀɴᴅ ꜰᴏᴜɴᴅ</gray> <pet><gray>!</gray>"
+
+  # ── /petinv ──
+  inv-title: "<gradient:#F7CE46:#8CEE4F>❖</gradient> <gradient:#8CEE4F:#F7CE46>Yᴏᴜʀ Pᴇᴛѕ</gradient>"
+  inv-empty-name: "<gray>Eᴍᴘᴛʏ ᴘᴇᴛ ѕʟᴏᴛ</gray>"
+  inv-info-name: "<bold><gradient:#F7CE46:#FFE9A8>Pᴇᴛ ѕᴛᴏʀᴀɢᴇ</gradient></bold>"
+  inv-machine-name: "<bold><gradient:#8CEE4F:#F7CE46>Pᴇᴛ Mᴀᴄʜɪɴᴇ</gradient></bold>"
+  inv-prev: "<yellow>◀ Pʀᴇᴠɪᴏᴜѕ ᴘᴀɢᴇ</yellow>"
+  inv-next: "<yellow>Nᴇxᴛ ᴘᴀɢᴇ ▶</yellow>"
+  nav-page:
+    - "<gray>Pᴀɢᴇ <white><page></white><dark_gray>/<pages></dark_gray></gray>"
+  inv-page: "<gray>Pᴀɢᴇ</gray> <white><page></white><dark_gray>/<pages></dark_gray>"
+  inv-equipped: "<prefix><green>Eǫᴜɪᴘᴘᴇᴅ</green> <pet><gray>.</gray>"
+  inv-unequipped: "<prefix><gray>Tᴏᴏᴋ ᴏꜰꜰ</gray> <pet><gray>.</gray>"
+  inv-equip-full: "<prefix><red>Yᴏᴜ ᴄᴀɴ ᴡᴇᴀʀ ᴏɴʟʏ <white><slots></white> ᴘᴇᴛѕ — ᴛᴀᴋᴇ ᴏɴᴇ ᴏꜰꜰ ꜰɪʀѕᴛ.</red>"
+  inv-lock-on: "<prefix><yellow>◈ <pet></yellow> <gray>ɪѕ ʟᴏᴄᴋᴇᴅ: ɪᴛ ᴄᴀɴɴᴏᴛ ʙᴇ ѕᴏʟᴅ ᴏʀ ꜰᴜѕᴇᴅ.</gray>"
+  inv-lock-off: "<prefix><gray><pet> ɪѕ ᴜɴʟᴏᴄᴋᴇᴅ.</gray>"
+  inv-locked-warning: "<prefix><red><pet> ɪѕ ʟᴏᴄᴋᴇᴅ — ᴜɴʟᴏᴄᴋ ɪᴛ ᴡɪᴛʜ ѕʜɪꜰᴛ + ʟᴇꜰᴛ-ᴄʟɪᴄᴋ.</red>"
+  inv-equipped-warning: "<prefix><red>Tᴀᴋᴇ <pet> ᴏꜰꜰ ʙᴇꜰᴏʀᴇ ѕᴇʟʟɪɴɢ ɪᴛ.</red>"
+  inv-sell-confirm: "<yellow>Rɪɢʜᴛ-ᴄʟɪᴄᴋ ᴀɢᴀɪɴ ᴛᴏ ѕᴇʟʟ <pet> ꜰᴏʀ <white><value></white> Fᴀʀᴍ Cᴏɪɴѕ</yellow>"
+  inv-sold: "<prefix><gray>Sᴏʟᴅ</gray> <pet> <gray>ꜰᴏʀ</gray> <gradient:#F7CE46:#FFE9A8><value> Fᴀʀᴍ Cᴏɪɴѕ</gradient><gray>.</gray>"
+  inv-empty-lore:
+    - "<dark_gray>Lᴇꜰᴛ-ᴄʟɪᴄᴋ ᴀ ᴘᴇᴛ ʙᴇʟᴏᴡ ᴛᴏ ᴡᴇᴀʀ ɪᴛ.</dark_gray>"
+  inv-info-lore:
+    - "<gray>Pᴇᴛѕ</gray> <dark_gray>·</dark_gray> <white><count></white><dark_gray>/<max></dark_gray>"
+    - "<gray>Wᴏʀɴ</gray> <dark_gray>·</dark_gray> <white><equipped></white><dark_gray>/<slots></dark_gray>"
+    - "<gray>Mᴜʟᴛɪᴘʟɪᴇʀ ꜰʀᴏᴍ ᴘᴇᴛѕ</gray> <dark_gray>·</dark_gray> <green>+<multiplier></green>"
+    - "<gray>Cᴏʟʟᴇᴄᴛɪᴏɴ</gray> <dark_gray>·</dark_gray> <white><index></white>"
+  inv-machine-lore:
+    - "<gray>Fᴜѕᴇ ꜰɪᴠᴇ ᴏꜰ ᴀ ᴋɪɴᴅ ɪɴᴛᴏ ᴛʜᴇ ɴᴇxᴛ ʟɪɴᴇ.</gray>"
+    - ""
+    - "<green>▸ Cʟɪᴄᴋ ᴛᴏ ᴏᴘᴇɴ</green>"
+
+  # ── /petmachine ──
+  machine-title: "<gradient:#F7CE46:#8CEE4F>❖</gradient> <gradient:#8CEE4F:#F7CE46>Pᴇᴛ Mᴀᴄʜɪɴᴇ</gradient>"
+  machine-input-empty: "<gray>Eᴍᴘᴛʏ ɪɴᴘᴜᴛ</gray>"
+  machine-info-name: "<bold><gradient:#F7CE46:#FFE9A8>Hᴏᴡ ꜰᴜѕɪɴɢ ᴡᴏʀᴋѕ</gradient></bold>"
+  machine-clear: "<red>Cʟᴇᴀʀ ᴛʜᴇ ɪɴᴘᴜᴛѕ</red>"
+  machine-preview-empty: "<gray>Tʜᴇ ʀᴇѕᴜʟᴛ ѕʜᴏᴡѕ ʜᴇʀᴇ</gray>"
+  machine-fuse-empty: "<red>Nᴏᴛʜɪɴɢ ᴛᴏ ꜰᴜѕᴇ</red>"
+  machine-fuse-ready: "<bold><green>Fᴜѕᴇ</green></bold> <dark_gray>[<white><chance>%</white>]</dark_gray>"
+  machine-fuse-confirm: "<bold><red>Cʟɪᴄᴋ ᴀɢᴀɪɴ ᴛᴏ ᴄᴏɴꜰɪʀᴍ</red></bold> <dark_gray>[<white><chance>%</white>]</dark_gray>"
+  machine-back: "<yellow>Bᴀᴄᴋ ᴛᴏ ʏᴏᴜʀ ᴘᴇᴛѕ</yellow>"
+  machine-full: "<prefix><red>Tʜᴇ ᴍᴀᴄʜɪɴᴇ ᴛᴀᴋᴇѕ ᴀᴛ ᴍᴏѕᴛ <white><required></white> ᴘᴇᴛѕ.</red>"
+  machine-invalid: "<prefix><red>Tʜᴏѕᴇ ᴘᴇᴛѕ ᴄᴀɴɴᴏᴛ ʙᴇ ꜰᴜѕᴇᴅ — ᴛʜᴇʏ ᴍᴜѕᴛ ʙᴇ ꜰʀᴇᴇ, ᴏꜰ ᴏɴᴇ ᴛʏᴘᴇ ᴀɴᴅ ᴏɴᴇ ʟɪɴᴇ.</red>"
+  machine-success: "<prefix><green>Sᴜᴄᴄᴇѕѕ!</green> <gray><count> ᴘᴇᴛ(ѕ) ᴀᴛ <chance>% ʙᴇᴄᴀᴍᴇ</gray> <pet><gray>.</gray>"
+  machine-failed: "<prefix><red>Tʜᴇ ꜰᴜѕɪᴏɴ ꜰᴀɪʟᴇᴅ.</red> <gray><count> ᴘᴇᴛ(ѕ) ᴀᴛ <chance>% ᴡᴇʀᴇ ʟᴏѕᴛ.</gray>"
+  machine-title-success: "<gradient:#F7CE46:#8CEE4F>Fᴜѕɪᴏɴ ᴄᴏᴍᴘʟᴇᴛᴇ</gradient>"
+  machine-subtitle-success: "<pet>"
+  machine-title-failed: "<red>Fᴜѕɪᴏɴ ꜰᴀɪʟᴇᴅ</red>"
+  machine-subtitle-failed: "<gray><chance>% ᴡᴀѕ ɴᴏᴛ ᴇɴᴏᴜɢʜ</gray>"
+  machine-input-lore:
+    - "<dark_gray>Cʟɪᴄᴋ ᴀ ᴘᴇᴛ ʙᴇʟᴏᴡ ᴛᴏ ᴀᴅᴅ ɪᴛ.</dark_gray>"
+  machine-info-lore:
+    - "<gray>Pᴜᴛ ɪɴ ᴜᴘ ᴛᴏ <white><required></white> ᴘᴇᴛѕ ᴏꜰ ONE ᴛʏᴘᴇ ᴀɴᴅ ʟɪɴᴇ.</gray>"
+    - "<gray>Fɪᴠᴇ ɪѕ ᴀ ᴄᴇʀᴛᴀɪɴ ᴜᴘɢʀᴀᴅᴇ; ᴇᴀᴄʜ ᴘᴇᴛ ꜰᴇᴡᴇʀ</gray>"
+    - "<gray>ʟᴏᴡᴇʀѕ ᴛʜᴇ ᴏᴅᴅѕ ʙʏ ᴀ ꜰɪꜰᴛʜ — ᴀɴᴅ ᴀ ꜰᴀɪʟᴇᴅ</gray>"
+    - "<gray>ꜰᴜѕɪᴏɴ ʟᴏѕᴇѕ ᴡʜᴀᴛ ʏᴏᴜ ᴘᴜᴛ ɪɴ.</gray>"
+    - ""
+    - "<gray>Nᴏᴡ:</gray> <white><count></white><dark_gray>/<required></dark_gray> <dark_gray>·</dark_gray> <yellow><chance>%</yellow>"
+  machine-fuse-empty-lore:
+    - "<gray>Aᴅᴅ ᴘᴇᴛѕ ꜰʀᴏᴍ ᴛʜᴇ ʟɪѕᴛ ʙᴇʟᴏᴡ.</gray>"
+  machine-fuse-ready-lore:
+    - "<gray><from> <dark_gray>→</dark_gray> <to></gray>"
+    - ""
+    - "<green>A ᴄᴇʀᴛᴀɪɴ ᴜᴘɢʀᴀᴅᴇ — ɴᴏᴛʜɪɴɢ ᴄᴀɴ ɢᴏ ᴡʀᴏɴɢ.</green>"
+    - ""
+    - "<green>▸ Cʟɪᴄᴋ ᴛᴏ ꜰᴜѕᴇ</green>"
+  machine-fuse-risky-lore:
+    - "<gray><from> <dark_gray>→</dark_gray> <to></gray>"
+    - ""
+    - "<yellow>Oɴʟʏ <chance>% — ɪꜰ ɪᴛ ꜰᴀɪʟѕ ᴛʜᴇ ᴘᴇᴛѕ ᴀʀᴇ ʟᴏѕᴛ.</yellow>"
+    - ""
+    - "<yellow>▸ Cʟɪᴄᴋ ᴛᴏ ᴀʀᴍ, ᴄʟɪᴄᴋ ᴀɢᴀɪɴ ᴛᴏ ꜰᴜѕᴇ</yellow>"
+  machine-fuse-confirm-lore:
+    - "<red>Lᴀѕᴛ ᴄʜᴀɴᴄᴇ: <count> ᴘᴇᴛ(ѕ) ᴀʀᴇ ᴀʙᴏᴜᴛ ᴛᴏ ʙᴇ ѕᴘᴇɴᴛ.</red>"
+    - "<gray>Cʜᴀɴᴄᴇ ᴏꜰ ᴀɴ ᴜᴘɢʀᴀᴅᴇ:</gray> <yellow><chance>%</yellow>"
+  machine-back-lore:
+    - "<gray>Yᴏᴜʀ ᴘᴇᴛѕ ᴀʀᴇ ᴜɴᴛᴏᴜᴄʜᴇᴅ ᴜɴᴛɪʟ ʏᴏᴜ ꜰᴜѕᴇ.</gray>"
+    - ""
+    - "<gray>Pᴀɢᴇ <white><page></white><dark_gray>/<pages></dark_gray></gray>"
+  # ── machine blocks (/machineblock) ──
+  machine-holo:
+    - "<bold><gradient:#8CEE4F:#F7CE46>Pet Machine</gradient></bold>"
+    - "<gray>Fɪᴠᴇ ɪɴ, ᴏɴᴇ ʙᴇᴛᴛᴇʀ</gray>"
+    - "<green>Rɪɢʜᴛ-ᴄʟɪᴄᴋ ᴛᴏ ꜰᴜѕᴇ</green>"
+  machine-block-stamped: "<prefix><green>Gʟᴏᴡ ѕᴇᴛ ᴛᴏ <white><input></white> — ᴘʟᴀᴄᴇ ᴛʜᴇ ʙʟᴏᴄᴋ, ᴛʜᴇɴ ʀɪɢʜᴛ-ᴄʟɪᴄᴋ ɪᴛ ᴛᴏ ᴏᴘᴇɴ ᴛʜᴇ Pᴇᴛ Mᴀᴄʜɪɴᴇ.</green>"
+  machine-block-cleared: "<prefix><gray>Gʟᴏᴡ ᴄʟᴇᴀʀᴇᴅ ꜰʀᴏᴍ ᴛʜɪѕ ɪᴛᴇᴍ.</gray>"
+  machine-block-not-block: "<prefix><red>Hᴏʟᴅ ᴀ PLACEABLE ʙʟᴏᴄᴋ ɪɴ ʏᴏᴜʀ ᴍᴀɪɴ ʜᴀɴᴅ ꜰɪʀѕᴛ.</red>"
+  machine-block-invalid-color: "<prefix><red>Nᴏᴛ ᴀ ᴄᴏʟᴏᴜʀ: <white><input></white> — ᴜѕᴇ ᴀ ᴠᴀɴɪʟʟᴀ ɴᴀᴍᴇ (ʀᴇᴅ, ʟɪᴍᴇ, ʏᴇʟʟᴏᴡ…), #RRGGBB, ᴏʀ ᴏꜰꜰ.</red>"
+  machine-block-list-header: "<prefix><gray>Gʟᴏᴡ ʙʟᴏᴄᴋѕ:</gray> <white><count></white>"
+  machine-block-list-entry: "<dark_gray> ·</dark_gray> <white><hex></white> <dark_gray>@</dark_gray> <gray><where></gray>"
+  machine-block-none: "<prefix><red>Tʜᴀᴛ ʙʟᴏᴄᴋ ʜᴀѕ ɴᴏ ɢʟᴏᴡ.</red>"
+  machine-block-removed: "<prefix><gray>Gʟᴏᴡ ʙʟᴏᴄᴋ ʀᴇᴍᴏᴠᴇᴅ.</gray>"
+
+  # ── admin ──
+  block-set: "<prefix><green>Cʀᴀᴛᴇ ѕᴇᴛ:</green> <white><map></white> <dark_gray>(<where>)</dark_gray> <gray>— <cost> ᴄᴏɪɴѕ, ɴᴇᴇᴅѕ <required> ʀᴇʙɪʀᴛʜ(ѕ).</gray>"
+  block-removed: "<prefix><gray>Cʀᴀᴛᴇ ʙʟᴏᴄᴋ ʀᴇᴍᴏᴠᴇᴅ:</gray> <white><map></white>"
+  block-look: "<prefix><red>Lᴏᴏᴋ ᴀᴛ ᴀ ʙʟᴏᴄᴋ (ᴡɪᴛʜɪɴ 6 ʙʟᴏᴄᴋѕ) ꜰɪʀѕᴛ.</red>"
+  block-none: "<prefix><red>Tʜᴀᴛ ʙʟᴏᴄᴋ ɪѕ ɴᴏᴛ ᴀ ᴘᴇᴛ ᴄʀᴀᴛᴇ.</red>"
+  block-protected: "<red>Tʜɪѕ ɪѕ ᴀ ᴘᴇᴛ ᴄʀᴀᴛᴇ — ʀɪɢʜᴛ-ᴄʟɪᴄᴋ ɪᴛ.</red>"
+  block-list-header: "<prefix><gray>Pᴇᴛ ᴄʀᴀᴛᴇѕ:</gray> <white><count></white>"
+  block-list-entry: "<dark_gray> ·</dark_gray> <white><map></white> <dark_gray>@</dark_gray> <gray><where></gray>"
+  give-usage: "<prefix><gray>Uѕᴀɢᴇ:</gray> <white>/give pet <pet> <player> [normal|golden|rainbow]</white> <dark_gray>— <pets></dark_gray>"
+  give-unknown-pet: "<prefix><red>Uɴᴋɴᴏᴡɴ ᴘᴇᴛ <white><input></white>. Pᴇᴛѕ: <yellow><pets></yellow></red>"
+  give-unknown-tier: "<prefix><red>Uɴᴋɴᴏᴡɴ ʟɪɴᴇ <white><input></white>. <yellow>normal, golden, rainbow</yellow></red>"
+  give-offline: "<prefix><red><white><player></white> ɪѕ ɴᴏᴛ ᴏɴʟɪɴᴇ.</red>"
+  give-full: "<prefix><red><white><player></white> ᴀʟʀᴇᴀᴅʏ ʜᴀѕ ᴛʜᴇ ᴍᴀxɪᴍᴜᴍ ɴᴜᴍʙᴇʀ ᴏꜰ ᴘᴇᴛѕ.</red>"
+  give-sender: "<prefix><gray>Gᴀᴠᴇ</gray> <white><player></white> <pet><gray>.</gray>"
+  give-target: "<prefix><gray>Yᴏᴜ ʀᴇᴄᴇɪᴠᴇᴅ</gray> <pet><gray>! Oᴘᴇɴ <white>/petinv</white>.</gray>"
+
+  # ── crate block hologram ──
+  crate-holo:
+    - "<bold><gradient:#8CEE4F:#F7CE46><map></gradient></bold>"
+    - "<gray>Pᴇᴛ Cʀᴀᴛᴇ</gray>"
+    - "<gradient:#F7CE46:#FFE9A8><cost> Fᴀʀᴍ Cᴏɪɴѕ</gradient>"
+    - "<green>Rɪɢʜᴛ-ᴄʟɪᴄᴋ ᴛᴏ ᴏᴘᴇɴ</green>"
+  crate-holo-rebirth: "<red>Nᴇᴇᴅѕ <required> ʀᴇʙɪʀᴛʜ</red>"
+
+# ─────────────────────────── Farm bar (boss bar while farming) ───────────────────────────
+farmbar:
+  title: "<gradient:#8CEE4F:#F7CE46>Lᴇᴠᴇʟ <level></gradient><dark_gray>/<max></dark_gray> <dark_gray>·</dark_gray> <white>x<multiplier></white> <dark_gray>·</dark_gray> <gray><xp>/<need> xᴘ</gray>"
+  title-max: "<gradient:#F7CE46:#FFE9A8>Lᴇᴠᴇʟ <level> ★ MAX</gradient> <dark_gray>·</dark_gray> <white>x<multiplier></white> <dark_gray>·</dark_gray> <gray>ʀᴇᴀᴅʏ ᴛᴏ ʀᴇʙɪʀᴛʜ</gray>"
+
+
+pages:
+  upgraded: "<prefix><green>Inventory page unlocked. Use the two page buttons in your main bag.</green>"
+  maxed: "<prefix><yellow>You already own all 10 inventory pages.</yellow>"
+  need-coins: "<prefix><red>Not enough Farm Coins to buy the next page.</red>"
+  need-money: "<prefix><red>Not enough money, or the economy provider refused the payment.</red>"
+  no-economy: "<prefix><red>Buying a page requires Vault and an economy provider for the money cost.</red>"
+  save-failed: "<prefix><red>The page could not be saved. The purchase was cancelled.</red>"

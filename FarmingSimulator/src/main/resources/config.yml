@@ -1,0 +1,727 @@
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  FarmingSimulator — Core Configuration                          ┃
+# ┃  All in-game messages live in language.yml (MiniMessage format) ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+settings:
+  # Ticks until a freshly created/harvested smart soil bursts to FULL maturity. 20 ticks = 1 second.
+  # Burst growth is deterministic: vanilla random ticks are suppressed on managed crops, so this
+  # number is unaffected by randomTickSpeed — set it high or low, the crop pops after 2 real seconds.
+  growth-delay-ticks: 40
+  # Interval used when a crop spot is temporarily occupied by another block.
+  retry-interval-ticks: 60
+  # How often data.json is auto-saved.
+  autosave-minutes: 5
+  # Optional cap on the /farm create selection volume, in blocks.
+  # 0 (the default) means UNLIMITED — select as large an area as you like.
+  # The scan is split one chunk column per region-thread task, so huge fields
+  # never stall the server. Raise above 0 only if you want to restrict staff.
+  max-region-blocks: 0
+  # Experience orbs granted per smart harvest (0 = disabled). Rare crops multiply this.
+  harvest-xp: 2
+  # Width of the first column in the compact hoe lore table (Crop | Level).
+  lore-column-width: 16
+  # How many plot re-arms run per 2-tick window when a chunk loads. Lower this
+  # if a huge farm crossing world borders still causes an FPS dip.
+  chunk-rearm-per-window: 8
+  # Exhaustion added per harvest by Bountiful Harvest, per skill level.
+  # Vanilla: 4.0 exhaustion = 1 hunger point. 0.1/level = 0.5 at max level,
+  # roughly 1/8 of a point — noticeable but never drains the bar by itself.
+  bountiful-exhaustion-per-level: 0.1
+  # Hard ceiling on how much of that exhaustion HARVESTING may cause, per player,
+  # per minute. The value above is charged on every harvest, and a big field lets
+  # you harvest several times a second — without this cap the hunger bar drained
+  # in seconds while farming. 2.0 = one hunger point per two minutes of continuous
+  # farming, which is the "noticeable but never drains the bar by itself" the
+  # skill was written for. 0 disables the cap (old per-harvest behaviour).
+  bountiful-exhaustion-max-per-minute: 2.0
+  # Hard ceiling on the produce handed over by a single harvest. With Fortune in
+  # the hundreds a lucky roll can reach five figures, so this keeps one click from
+  # spawning thousands of item stacks. Overflow beyond the inventory is discarded,
+  # so this no longer protects the server — it only caps the displayed number. It is high
+  # because the farming multiplier (up to x11 at level 100, plus rebirths) multiplies it.
+  max-yield-per-harvest: 20000
+  # What happens to produce that does NOT fit when the inventory is full.
+  #   false (default) = it is discarded: nothing enters the inventory and nothing
+  #                     is dropped, so farming on a full bag can never pile up
+  #                     item entities and lag the server. The crop still resets,
+  #                     XP and coins are still paid.
+  #   true            = the old behaviour: spill the rest at the player's feet
+  #                     (bounded by drop-overflow-max-stacks below).
+  drop-overflow: false
+  drop-overflow-max-stacks: 8
+  # Actionbar warning when part of a harvest had to be discarded.
+  inventory-full-notify: true
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  Rare crop mutations                                            ┃
+# ┃  Rolled the instant a crop reaches full maturity.               ┃
+# ┃  They appear as a glowing floating ItemDisplay — click to claim.┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+rare-crops:
+  # Distinct mutation traits multiply on one crop, but never exceed this safety ceiling.
+  max-stacked-multiplier: 1000000
+  enabled: true
+  # Require the same tuned hoe that normal harvesting demands.
+  require-tuned-hoe: true
+  # Unclaimed mutations fade back into an ordinary crop after this long.
+  lifetime-seconds: 60
+  # Safety net: how often to sweep for mutations that outlived their deadline
+  # (their expiry task can be lost if the region unloads at the wrong moment).
+  expiry-sweep-seconds: 15
+  # HARD CEILING on how many mutations may exist at once, server-wide.
+  # This is the real lag guard: odds alone cannot bound the cost, because a
+  # storm over a huge farm would spawn thousands of glowing displays no matter
+  # how small the percentage. The cap keeps the entity and particle budget
+  # fixed whatever the farm size, and the weather sweep shuffles the registry
+  # so those 50 slots land on RANDOM plots instead of clustering together.
+  max-active: 50
+  # Rainbow hue refresh rate (ticks). Silver & Gold never tick at all.
+  shimmer-interval-ticks: 2
+  # Size of the floating produce model (1.0 = a full block wide).
+  display-scale: 1.35
+  # Hologram label: height above the model, and its own text scale.
+  hologram-offset: 0.85
+  hologram-scale: 0.85
+  # Clickable hitbox. Kept slim and raised above the crop so the block below is
+  # always breakable; any click it does catch falls through to a normal harvest
+  # when the clicker cannot claim the mutation.
+  hitbox-width: 0.7
+  hitbox-height: 0.7
+  # Mutations belong to the farmer whose skills grew them. When true, nobody else
+  # can see the ItemDisplay or hologram, and nobody else can claim the multiplier
+  # — their clicks simply harvest the crop normally.
+  private-mutations: true
+  # Spawn chance in percent, rolled rarest-first so the tiers never overlap.
+  # Fractional values are fully supported (0.25 = a quarter of one percent).
+  #
+  # Deliberately scarce — mutations should feel like a genuine event, not routine:
+  #   silver   2%    -> about 1 every 50 ripened plots
+  #   gold     1%    -> about 1 every 100 ripened plots
+  #   rainbow  0.25% -> about 1 every 400 ripened plots
+  # Combined, only ~3.25% of plots mutate; the other ~96.75% stay ordinary.
+  chances:
+    silver: 2.0
+    gold: 1.0
+    rainbow: 0.25
+  # Yield multiplier applied on claim.
+  multipliers:
+    silver: 5
+    gold: 10
+    rainbow: 15
+
+limits:
+  # Highest level /farmtune can bind onto a hoe. There is no hard-coded ceiling —
+  # set it to 100, 1000 or anything you like. Levels only scale the yield bonus,
+  # they are never a requirement for harvesting.
+  max-fortune-level: 1000
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  Farm Coins — the skill currency                                ┃
+# ┃  Minted at a low chance whenever you harvest. Rare mutations    ┃
+# ┃  roll the dice several times (capped), so they pay better.      ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+farm-coins:
+  enabled: true
+  # Percent chance per harvest. Midas Touch multiplies this value.
+  drop-chance: 4.0
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  Daily rewards (/daily)                                         ┃
+# ┃  A full twelve-month calendar, one modest gift per day.         ┃
+# ┃  Resets on real wall-clock time, exactly at 00:00.              ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+daily:
+  enabled: true
+  # Timezone driving the midnight rollover. Leave blank for the server default,
+  # or set something explicit like "Asia/Ho_Chi_Minh" / "UTC".
+  timezone: ""
+  # Payout schedule (pure Farm Coins):
+  #   every day .... 5
+  #   day 10 ....... 5 + 5  bonus = 10
+  #   day 20 ....... 5 + 10 bonus = 15
+  #   day 30 ....... 5 + 15 bonus = 20
+  # A full 30-day month therefore pays 180 coins.
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  Infinite Hydration Matrix                                      ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  Crop market (/sell) — paid in Farm Coins                       ┃
+# ┃                                                                 ┃
+# ┃  Prices mirror how hard a crop is to set up:                    ┃
+# ┃    farmland  -> the starter tier, cheapest                      ┃
+# ┃    flowers   -> need grass beds and a garden zone, pay better   ┃
+# ┃    nether    -> soul sand hauled from the Nether, pays the most ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+shop:
+  enabled: true
+  # Pay sales into the real server economy through Vault (EssentialsX, CMI, ...).
+  # When Vault or an economy provider is missing this falls back to Farm Coins
+  # automatically, so the market always works.
+  use-vault: true
+  # Fallback price for any crop without an explicit entry below.
+  tier-defaults:
+    farmland: 4
+    flower: 16
+    tall-flower: 26
+    nether: 29
+  # A clean price ladder: wheat starts at 1 and every crop after it is worth
+  # exactly one coin more, climbing 1 -> 2 -> 3 -> ... all the way to 29.
+  # The order is deliberate — farmland starters occupy the cheap end, flowers
+  # fill the middle, and Nether Wart sits alone at the very top.
+  prices:
+    # ── Tier 1 · farmland starters (1-8) ──
+    wheat: 1
+    carrots: 2
+    potatoes: 3
+    beetroots: 4
+    sweet_berries: 5
+    melon: 6
+    pumpkin: 7
+    torchflower: 8
+    # ── Tier 2 · flowers (9-23) ──
+    dandelion: 9
+    poppy: 10
+    azure_bluet: 11
+    red_tulip: 12
+    orange_tulip: 13
+    white_tulip: 14
+    pink_tulip: 15
+    cornflower: 16
+    oxeye_daisy: 17
+    allium: 18
+    blue_orchid: 19
+    lily_of_the_valley: 20
+    open_eyeblossom: 21
+    closed_eyeblossom: 22
+    wither_rose: 23
+    # ── Tier 2b · tall flowers (24-28) ──
+    sunflower: 24
+    lilac: 25
+    peony: 26
+    rose_bush: 27
+    pitcher_plant: 28
+    # ── Tier 3 · the premium crop ──
+    nether_wart: 29
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  Farmer Guardians — hostile field wardens, levels 1-50          ┃
+# ┃                                                                 ┃
+# ┃  Posts only spawn a warden when a player walks into range, and  ┃
+# ┃  a slain warden only returns after the respawn cooldown.        ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+guardians:
+  enabled: true
+  # Two-ring behaviour:
+  #   activation-radius -> a player this close makes the post spawn its warden,
+  #                        which then simply stands guard over the field.
+  #   aggro-radius      -> only once a player steps THIS close does the warden
+  #                        lock on and charge. Must be <= activation-radius.
+  activation-radius: 15.0
+  aggro-radius: 5.0
+  # Retire the warden once everyone is beyond this distance.
+  despawn-radius: 40.0
+  # Delay before a post may spawn a replacement after its warden dies.
+  respawn-seconds: 30
+  # How often each post re-evaluates (ticks).
+  check-interval-ticks: 40
+  # Stat curves. Level 1 -> level 50:
+  #   health  20.0 -> 118.0
+  #   damage   2.0 ->  31.4
+  base-health: 20.0
+  health-per-level: 2.0
+  base-damage: 2.0
+  damage-per-level: 0.6
+  base-speed: 0.23
+  speed-per-level: 0.0012
+  # Loot: an ingredient named "<name> [Lv.X]" matching the warden's level.
+  drop-material: GOLD_NUGGET
+  drop-amount-base: 1
+  drop-amount-per-10-levels: 1
+  # Item handed out by /farmeregg.
+  egg-material: ZOMBIE_SPAWN_EGG
+  # Floating two-line nameplate (name on top, live health underneath).
+  # Rendered with a text shadow on a fully transparent background.
+  # The offset clears the carved pumpkin the warden wears, so nothing overlaps.
+  nameplate-offset: 1.05
+  nameplate-scale: 0.8
+  nameplate-bar-segments: 10
+  # How often to sweep for nameplates whose warden vanished (crash, chunk
+  # reload, external /kill). Normal removals clean up instantly anyway.
+  orphan-sweep-seconds: 30
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  Protection — a lightweight WorldGuard replacement              ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+protection:
+  worldguard:
+    # When WorldGuard is installed its regions become the HIGHER AUTHORITY:
+    # anywhere one of its regions applies, its flags (build, pvp, membership)
+    # decide and FarmingSimulator's own locks step aside completely.
+    # Create a region with "pvp allow" or "build allow" to carve out an area
+    # that behaves purely by WorldGuard's rules.
+    respect-regions: true
+  # The build lock is now PER WORLD and toggled in-game:
+  #   /unbreak <world> on     lock it   (no breaking or placing)
+  #   /unbreak <world> off    unlock it
+  #   /unbreak list           show every locked world
+  # The list is stored in worlds.json, so it survives restarts.
+  # A locked world suppresses ALL natural mob spawning — only deliberate
+  # spawns survive, which is how Farmer Guardian posts still work.
+  block-mob-spawns-in-locked-worlds: true
+  void-border:
+    # Prevents players from walking or teleporting into columns (X, Z) that have
+    # no block at all between minHeight and maxHeight. As long as any block exists
+    # in that column, players may move freely from YMin to YMax.
+    # Bypassed by OP or permission "farm.bypass".
+    enabled: true
+  pvp:
+    # PvP is possible at any height above registered farm soil as long as no
+    # ceiling/platform block sits between the soil and the player's feet.
+    # Below a ceiling blocker PvP works; above the ceiling blocker PvP is cut off.
+    # Step off the field, or onto peace soil from /farmblocksafe, and the hit
+    # is refused. Grant farmingsimulator.pvp.bypass to ignore all of this.
+    enabled: true
+
+    # ── Combat Tag (15s countdown + Glowing + Safe-zone barrier) ──
+    combat-tag:
+      enabled: true
+      # Seconds of combat tag applied when PvP damage occurs (resets on every hit).
+      duration-seconds: 15
+      # Apply glowing outline while a player is in combat.
+      glow: true
+      # Prevent combat-tagged players from stepping off farmland into safe zones.
+      block-safe-zone-entry: true
+
+    # ── Combat-Log & Admin Jail (/farmjailset, /farmjail, /farmunjail) ──
+    jail:
+      # Automatically jail players who disconnect while in combat.
+      punish-combat-log: true
+      # Default sentence for combat logging (600s = 10 minutes).
+      combat-log-seconds: 600
+      # Maximum distance (blocks) a jailed player can wander from /farmjailset.
+      radius: 5.0
+
+    # ── Newbie Protection (PvP immunity + BossBar countdown) ──
+    newbie-protection:
+      enabled: true
+      # Seconds of PvP immunity granted to brand-new players (900s = 15 minutes).
+      duration-seconds: 900
+      # Whether a protected newbie is allowed to attack other players.
+      can-attack: false
+      bossbar-color: GREEN
+      bossbar-style: SOLID
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  The five Infinite Stones (/farmgemutil, /farmallgemutil)       ┃
+# ┃  Stones only function while the item sits in the OFF-HAND.       ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+gems:
+  enabled: true
+  # Stones only work in the left hand; the main hand keeps the weapon.
+  require-offhand: true
+  # How often passive buffs are refreshed while socketed.
+  passive-refresh-ticks: 100
+  # /farmallgemutil combined five-stone burst.
+  combined:
+    cooldown-seconds: 25
+    radius: 5.5
+    damage: 8.0
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  Legendary weapons: enchantments + MMOItems-style stats          ┃
+# ┃  Forging a weapon (any /weaponskill add) stamps its archetype's  ┃
+# ┃  balanced loadout and stat block automatically.                  ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+legendary:
+  enabled: true
+  apply-on-forging: true
+  # Headline enchantment. Vanilla caps Sharpness at 5; legendary weapons go
+  # far beyond that, up to this value.
+  max-sharpness-level: 40
+  # Extra percent on every stat when the weapon also carries its archetype's
+  # affinity skill (sword→Twin Fang, axe→God Lightning, mace→Bone Eruption,
+  # hoe→Soul Harvest, bows→God Lightning, shovel→Bone Eruption).
+  affinity-bonus-percent: 25
+  # Per-archetype balance. sharpness: 0 skips it (bows/crossbows).
+  archetypes:
+    sword:   { sharpness: 40, fire-aspect: 2, pvp-damage: 25, pve-damage: 20, crit-chance: 12, crit-multiplier: 1.75, life-steal: 3.0 }
+    axe:     { sharpness: 26, fire-aspect: 4, pvp-damage: 30, pve-damage: 25, crit-chance: 10, crit-multiplier: 2.00, life-steal: 2.0 }
+    mace:    { sharpness: 32, fire-aspect: 3, pvp-damage: 35, pve-damage: 30, crit-chance: 18, crit-multiplier: 2.25, life-steal: 4.0 }
+    trident: { sharpness: 20, fire-aspect: 1, pvp-damage: 20, pve-damage: 25, crit-chance:  8, crit-multiplier: 1.60, life-steal: 2.0 }
+    bow:     { sharpness:  0, fire-aspect: 0, pvp-damage: 25, pve-damage: 25, crit-chance: 15, crit-multiplier: 1.80, life-steal: 2.0 }
+    crossbow: { sharpness:  0, fire-aspect: 0, pvp-damage: 22, pve-damage: 24, crit-chance: 12, crit-multiplier: 1.70, life-steal: 2.0 }
+    hoe:     { sharpness: 35, fire-aspect: 2, pvp-damage: 15, pve-damage: 12, crit-chance:  8, crit-multiplier: 1.50, life-steal: 1.0 }
+    shovel:  { sharpness: 22, fire-aspect: 2, pvp-damage: 15, pve-damage: 15, crit-chance: 10, crit-multiplier: 1.60, life-steal: 2.0 }
+    pickaxe: { sharpness: 18, fire-aspect: 1, pvp-damage: 12, pve-damage: 15, crit-chance:  8, crit-multiplier: 1.50, life-steal: 1.0 }
+    other:   { sharpness: 15, fire-aspect: 1, pvp-damage: 10, pve-damage: 10, crit-chance:  5, crit-multiplier: 1.50, life-steal: 0.0 }
+
+# Legendary weapon skills are tuned in their own file: skills.yml
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  Supernatural weather                                           ┃
+# ┃  Every interval the sky flips a coin: Candy or Radioactive.     ┃
+# ┃  Each front unlocks its own exclusive mutation tier.            ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+weather:
+  # Exclusive chances for exactly this many distinct simultaneous fronts; remaining 83.5% is one.
+  simultaneous:
+    "2": 10.0
+    "3": 5.0
+    "4": 1.0
+    "5": 0.5
+  enabled: true
+  # How often the 50/50 coin flip happens.
+  interval-minutes: 30
+  # Fallback length for a front, in seconds.
+  duration-seconds: 300
+  # Fronts only roll while somebody is online, and a running front ends early
+  # once the last player leaves — a storm nobody can farm is wasted CPU.
+  require-players: true
+  candy:
+    duration-seconds: 300
+    # Percent chance a maturing crop becomes a Candy Crop while the storm lasts.
+    # Generous on purpose — the server-wide cap (rare-crops.max-active) is what
+    # protects performance, so the odds can stay exciting.
+    mutation-chance: 12.0
+  radioactive:
+    duration-seconds: 300
+    mutation-chance: 10.0
+  # The three natural fronts. Each unlocks its own exclusive mutation tier and draws a
+  # particle effect around every player. Particle names are Bukkit Particle constants
+  # (empty = no sky effect). `weight` is the share of the 30-minute roll: 0 switches a
+  # front off, 2 makes it twice as likely as a weight-1 front.
+  snow:
+    duration-seconds: 300
+    mutation-chance: 11.0
+    weight: 1.0
+    particle: SNOWFLAKE
+    particle-count: 14
+  lava:
+    duration-seconds: 300
+    mutation-chance: 9.0
+    weight: 1.0
+    particle: FALLING_LAVA
+    particle-count: 10
+  natural:
+    duration-seconds: 300
+    mutation-chance: 13.0
+    weight: 1.0
+    particle: PALE_OAK_LEAVES   # falling oak leaves (CHERRY_LEAVES on older versions)
+    particle-count: 10
+    # Also make it really rain in the worlds players are standing in. Weather that was
+    # already there is left alone, and only the rain this front started is cleared.
+    vanilla-rain: true
+  # How the sky effect is drawn.
+  particles:
+    interval-ticks: 10     # a burst every half second
+    radius: 12.0           # blocks around the player
+    height: 8.0            # how far above the player the effect spreads
+  # A front also blesses crops that are ALREADY standing ripe, so players are
+  # rewarded for the field they grew before the storm — not only for whatever
+  # happens to mature during it. The sweep uses a softer chance than a fresh
+  # harvest and repeats every few seconds while the front lasts.
+  standing-crop-power: 0.5
+  sweep-interval-seconds: 20
+  sweep-batch: 40
+  # How many candidate plots to examine per free mutation slot. With a cap of
+  # 50 and an oversample of 6 the sweep looks at 300 random plots at most —
+  # flat cost whether the server has 500 crops or 50,000.
+  sweep-oversample: 6
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  Sky supply drops                                               ┃
+# ┃  Mark pads with /chestwand, schedule with /chestspawntime.      ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+chest-drops:
+  # How high above the pad a chest spawns, and how fast it falls.
+  fall-height: 28.0
+  fall-speed: 1.1
+  # How long a landed chest waits before fading away.
+  lifetime-seconds: 300
+  # Opened chests always vanish at once — block, glow and hologram together —
+  # and any crop they flattened on landing is re-armed and grows back.
+  tiers:
+    normal:
+      block: CHEST
+      min-coins: 1
+      max-coins: 10
+    rare:
+      block: TRAPPED_CHEST
+      min-coins: 20
+      max-coins: 30
+    legendary:
+      block: ENDER_CHEST
+      min-coins: 30
+      max-coins: 50
+  # Legendary chests only: rolled before the normal range.
+  jackpot:
+    chance: 1.0      # 1%
+    coins: 100
+  mega-jackpot:
+    chance: 0.01     # 0.01%
+    coins: 1000
+
+hydration:
+  # When true, EVERY farmland block on the server stays permanently wet —
+  # including plain vanilla plots with nothing planted on them and soil that
+  # was never registered with /farm create. Both the moisture decay
+  # (MoistureChangeEvent) and the crumble-to-dirt step (BlockFadeEvent) are
+  # blocked, and trampling is prevented too.
+  # Set to false to limit all of that to plugin-managed soil only.
+  protect-all-farmland: true
+
+# Per-crop behaviour.
+#   base-yield -> guaranteed produce handed over per harvest (seeds are NEVER dropped)
+#
+# Harvest rule: a hoe only needs to CARRY this crop's enchantment (see /farmtune).
+# The bound level is never a minimum — it purely scales the fortune bonus, so a
+# "wheat 1" hoe reaps wheat perfectly well, it simply earns less than "wheat 10".
+#
+# All crops burst to full maturity in one tick, growth-delay-ticks (2 s) after
+# ignition, completely unaffected by randomTickSpeed.
+crops:
+  wheat:
+    base-yield: 1
+  carrots:
+    base-yield: 2
+  potatoes:
+    base-yield: 2
+  beetroots:
+    base-yield: 1
+  nether_wart:
+    base-yield: 2
+  sweet_berries:
+    base-yield: 2
+    # Complete immunity to sweet berry bush contact damage & slowness.
+    prevent-damage: true
+    prevent-slow: true
+    # Compensated walkSpeed applied while touching a sweet berry bush so the
+    # client's makeStuckInBlock (0.8x) slowdown is cancelled out.
+    walk-speed: 0.52
+  # Stem crops (melon / pumpkin) never sprout a loose fruit block — harvesting the
+  # ripe stem drops the WHOLE Melon / Pumpkin block straight into the inventory.
+  melon:
+    base-yield: 1
+  pumpkin:
+    base-yield: 1
+  torchflower:
+    base-yield: 1
+
+sounds:
+  enabled: true
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  Farm levels — level 100 is the cap                              ┃
+# ┃  Every harvest banks XP; every level adds to the multiplier.     ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+levels:
+  # Added to the multiplier per level. Level 100 therefore adds +10.0.
+  # The multiplier scales BOTH what a harvest yields and how many coins drop.
+  multiplier-per-level: 0.1
+  # XP to climb from level n to n+1 is  xp-base x (1 + xp-growth x n).
+  # Slower v2 curve: 250 XP at level 0, 4,705 at level 99, 247,750 XP total.
+  xp-base: 250
+  xp-growth: 0.18
+  # 49,550 ordinary harvests to level 100 before skill bonuses (was 6,940).
+  xp-per-harvest: 5
+  # A mutation pays its tier's multiplier in XP, but never more than this many times the base.
+  xp-rarity-cap: 2
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  Rebirth — /rebirth                                              ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+rebirth:
+  # Level needed to be reborn.
+  required-level: 100
+  # Money (the Vault balance) you must hold. Only asked for when an economy plugin is installed —
+  # a server without Vault has no money to ask for, and can still rebirth.
+  required-money: 50000
+  # Base Farm Coins required for the FIRST rebirth.
+  required-coins: 5000
+  # Next requirements = base x (1 + completed rebirths x growth).
+  # 0 -> 1: 50,000 money + 5,000 coins; 1 -> 2: 100,000 + 10,000;
+  # 2 -> 3: 150,000 + 15,000. Level 100 is always required.
+  requirement-growth: 1.0
+  # Both are requirements, not a price: a rebirth resets your money and Farm Coins to zero anyway.
+  # Added to the PERMANENT multiplier for every rebirth. A rebirth also resets level, XP,
+  # Farm Coins, money and the non-permanent multiplier; the permanent multiplier is kept.
+  multiplier-per-rebirth: 2.0
+  # Take the player's whole Vault balance on rebirth (needs Vault; Farm Coins always reset).
+  reset-money: true
+  # Wipe the ten skills too? Off: skills are kept, so a rebirth never throws away that investment.
+  reset-skills: false
+  # Tell the rest of the server.
+  broadcast: true
+
+balance:
+  # ProgressionConfig upgrades previous STOCK settings once, backing up config.yml first.
+  # Custom XP values and existing player levels are preserved.
+  progression-version: 2
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  Pets                                                           ┃
+# ┃  Eight pets, two crates. Up to 3 follow you, up to 50 are kept. ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+pets:
+  enabled: true
+
+  # The two crates. Make a block one with  /petblock set map1|map2.
+  maps:
+    map1:
+      cost: 500                # Farm Coins per roll
+      required-rebirths: 0
+      sell-factor: 1.0         # its pets sell for this much more
+    map2:
+      cost: 1000
+      required-rebirths: 1     # locked until you have been reborn once
+      sell-factor: 2.0
+
+  # What a roll produces. Weights are relative; 76 / 20 / 4 is 76 % / 20 % / 4 %.
+  odds:
+    normal: 76.0
+    rare: 20.0
+    legendary: 4.0
+
+  crate:
+    # Chance (percent) that a crate pet arrives already on a better line.
+    golden-chance: 2.0
+    rainbow-chance: 0.2
+    # Pity: after this many rolls without a legendary the next roll is one. 0 = off.
+    pity-legendary: 40
+    # A crate block glows in its own colour (the colour of the block itself) and has a hologram above it.
+    glow: true
+    hologram: true
+    hologram-height: 1.75      # blocks above the crate block
+    hologram-scale: 1.0
+    # The hologram turns to face you sideways but never tilts: vertical | center | horizontal | fixed.
+    hologram-billboard: vertical
+    # Light level (0-15) the glowing block is drawn with. A display stands where the block does and the
+    # light inside an opaque block is 0, so natural light drew it almost black. -1 = natural light.
+    brightness: 15
+    # Force a glow colour per crate instead of the block's own, e.g.  pets.maps.map1.glow-color: "#8CEE4F"
+
+  # The three lines. Each pet has a normal, a golden and a rainbow version.
+  tiers:
+    golden:
+      multiplier: 2.0          # x the pet's base multiplier
+      sell-factor: 4.0
+      effect-bonus: 0          # levels added to every potion effect
+    rainbow:
+      multiplier: 4.0
+      sell-factor: 16.0
+      effect-bonus: 1
+
+  # Farm Coins a NORMAL-line map-1 pet sells for, by rarity.
+  sell:
+    normal: 80
+    rare: 350
+    legendary: 2000
+    confirm: true              # right-click twice to sell — a mis-click cannot cost a pet
+
+  effects:
+    max-amplifier: 3           # no combination may exceed this (3 = level IV)
+
+  # How the equipped pets follow you. Offsets are blocks from the top of your head:
+  # side (right/left), BACK (behind you) and UP (negative = lower). Every pet sits behind you and
+  # below your eyes, so none of them can ever be in front of the camera.
+  #   1 pet  -> just behind a shoulder
+  #   2 pets -> behind you, one on each side
+  #   3 pets -> those two, plus a third further back and lower, in the middle
+  follow:
+    side: 0.8
+    back: 0.8
+    up: -0.55
+    rear-back: 1.5
+    rear-up: -0.95
+    scale: 0.7
+    view-range: 48.0
+    # Smoothness. The client glides a pet between keyframes. A keyframe is sent every `update-ticks`
+    # while you turn, and the glide lasts `interpolation-ticks` — keep the glide a little longer than
+    # the update so the keyframes overlap and never stall. Standing still sends nothing but the bob.
+    update-ticks: 2
+    interpolation-ticks: 3
+    # Degrees of turning that earns a new keyframe (a last one is always sent when you stop).
+    yaw-threshold: 1.0
+    # Idle bob: how high in blocks (0 = none) and how long one cycle is in ticks.
+    bob: 0.05
+    bob-ticks: 40
+    # Which way the head looks relative to you: 180 = the way you look. If your pets face
+    # the wrong way, set this to 0.
+    yaw-offset: 180.0
+
+  # The crate cutscene.
+  roll:
+    duration-ticks: 160        # how long the strip slides before it stops (8 s)
+    distance: 2.4              # blocks in front of the camera
+    spacing: 0.8               # gap between heads
+    scale: 1.15
+    # Which way a reel head's face looks. The heads are billboards (the client turns them toward you), and a
+    # head's face is on the opposite side, so they are turned 180 degrees about the vertical axis to face you.
+    # If the faces look AWAY from you on your client, set 0.
+    face-yaw: 180.0
+    # Where the strip sits: its height is measured from the camera's real eye height, so the head row is
+    # dead centre of the screen. Nudge these only if your client disagrees.
+    vertical-offset: 0.0
+    head-height: 0.0          # the row of heads: 0 = level with your eyes
+    pointer-height: 0.66      # the ▼ above them
+    banner-height: 1.15       # the map name above that
+    label-height: -0.85       # the winning pet's name, below them
+    block-commands: true       # no commands while the view is locked
+    broadcast-legendary: true  # tell the server about a legendary or a rainbow
+
+  # Per-pet overrides, all optional. `texture` is a textures.minecraft.net hash, URL or base64 value.
+  # types:
+  #   chick:
+  #     multiplier: 0.10
+  #     texture: "d9b22c6fca0e06bc1f5aacbad66406edf6da79806925b924cab8e4cbdbdcd52a"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  Hunger while farming                                           ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+hunger-protection:
+  # Running between plots, jumping onto soil and the Speed effect most pets grant all cost
+  # vanilla exhaustion — the plugin cannot make that cheaper, but it can decline the food loss.
+  # While you have harvested within `grace-seconds`, a drop of the food bar is cancelled.
+  # Eating is never touched. Set enabled: false to get vanilla hunger (and Bountiful Harvest's
+  # own hunger penalty, which this overrides while you farm) back.
+  enabled: true
+  grace-seconds: 30
+  # Share of the normal hunger loss that still happens while farming: 0 = none, 100 = all of it.
+  keep-percent: 0
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  Farm bar — the boss bar shown while you farm                    ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+farm-bar:
+  enabled: true
+  # Shown from your first harvest, hidden this long after your last one.
+  visible-seconds: 8
+  # BossBar colour: pink, blue, red, green, yellow, purple, white. (Level 100 turns it yellow.)
+  color: green
+  # progress, notched_6, notched_10, notched_12, notched_20
+  overlay: progress
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  Leaderboard data                                                ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+leaderboard:
+  # A smart harvest cancels the vanilla block break, so on a farm server nobody "mined" anything and
+  # Top Miners never moved. With this on, every harvest counts as one block mined.
+  count-harvest-as-mined: true
+  # Vault balances are the only expensive value, so they refresh once per this many rebuilds.
+  money-refresh-cycles: 6
+
+
+# Main inventory pages. Hotbar/armour/offhand stay shared; two main-bag positions (19 and 27)
+# are navigation buttons, leaving 25 slots per page. Items spill into the next OWNED page.
+inventory-pages:
+  max-pages: 10
+  autosave-delay-ms: 5000
+  # Buying page N costs base x (N - 1). Page 2: 2000 + 10000; page 3: 4000 + 20000.
+  base-coins: 2000
+  base-money: 10000

@@ -1,0 +1,175 @@
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  FarmingSimulator — Animated Leaderboards                          ┃
+# ┃                                                                    ┃
+# ┃  /farmlb spawn creates ONE board at your feet, facing the same     ┃
+# ┃  direction you look. It automatically rotates all six categories. ┃
+# ┃  Spawning again moves/replaces it. Every visual is editable here.  ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Migration marker. Layout v7 centres the 8 ranks between title and Your Rank.
+config-version: 9
+
+display:
+  title-scale: 1.62
+  body-scale: 1.22
+  personal-scale: 1.00
+  npc-name-scale: 1.00
+  visibility-distance: 48.0
+  # Rows (the 8 ranking lines) use a tighter view range than the title —
+  # far away you only see the title; the detailed rows appear when close.
+  # This is the single biggest FPS optimisation for close-range viewing.
+  row-visibility-distance: 24.0
+
+  # Balanced vertical geometry (layout v8):
+  #   title = 3.55   (much closer to #1 than the old 3.95)
+  #   #1    = 2.72
+  #   #8    = 0.20   (7 gaps x 0.36)
+  #   you   = -0.16  (only 0.36 below #8 — balanced against #8)
+  # The whole stack is compact: title->you span = 3.71 blocks.
+  title-height: 3.55
+  first-row-height: 2.72
+  row-spacing: 0.36
+  title-body-gap: 0.83
+  personal-gap: 0.36
+
+  # Symmetric side composition.
+  npc-offset-left: 3.50
+  npc-name-height: 2.60
+  button-offset-right: 3.50
+  button-start-height: 3.35
+  button-spacing: 0.68
+  button-scale: 0.74
+  button-active-scale: 0.95
+
+  personal-height: -0.16
+  view-range: 1.6
+  line-width: 460
+  # Applies to every line the board draws — title, the eight ranking rows,
+  # "your rank" and the NPC nameplate — so they all read with the same weight.
+  shadowed: true
+  transparent-background: true
+
+animation:
+  # Exact sequence:
+  #   1) title grows/fades in; content fades + slides left -> centre
+  #   2) fully visible HOLD for exactly 7 seconds
+  #   3) whole text group slides centre -> right while fading out
+  #   4) only after alpha reaches 0 does the next category appear
+  # Title and content share ONE duration so neither finishes before the other.
+  enter-ticks: 30
+  hold-ticks: 140
+  exit-ticks: 30
+  # How often the opacity metadata updates during fades (ticks). Lower = a
+  # smoother fade, more metadata writes. 2 is half a heartbeat — the fade reads
+  # as continuous — while forceAlpha()/sendAlpha() still skip any display that
+  # already shows the target value, so the extra rate only costs anything at
+  # the exact moments the board is actually changing.
+  fade-step-ticks: 2
+  content-enter-distance: 1.35
+  exit-distance: 1.55
+  title-start-scale: 0.35
+  npc-name-start-scale: 0.65
+
+npc:
+  enabled: true
+  # ArmourStand avatar wearing the top player's live skin as a player head.
+  visible-name: true
+  name: "<gradient:#F7CE46:#FFE9A8>#1 <player></gradient>"
+  fallback-name: "No Data"
+
+button:
+  # No TextDisplay label is spawned here — labels used to overlap the board.
+  # The six icons themselves form a clean vertical category selector.
+  glow: true
+  active-glow: "#8CEE4F"
+  inactive-glow: "#667066"
+  # The click box of each category button. Wide and tall enough to hit comfortably; the height is kept
+  # just under the 0.68 button spacing so neighbouring boxes never overlap.
+  interaction-width: 1.05
+  interaction-height: 0.64
+  # Reach assist: how far away (blocks) you can aim at a button and click it. Vanilla only lets a
+  # survival player touch an entity within 3 blocks, which put the top buttons out of reach.
+  reach: 8.0
+  # Minimum gap between two presses by the same player (ms).
+  click-gap-ms: 250
+
+content:
+  # Always renders exactly 8 ranks. Missing rows use empty-lines below.
+  max-entries: 8
+  # How often a board re-reads the rankings on its own, in ticks (100 = 5 s).
+  # This is the safety net for the rows that change every second — playtime, and
+  # mined while you are digging: even if the host's push never arrives, the board
+  # repaints itself. Lines whose text did not change are not written at all.
+  auto-refresh-ticks: 100
+  # MiniMessage placeholders available on every line:
+  # <rank> <player> <value> <unit> <title> <self_rank> <self_player> <self_value>
+  title: "<bold><gradient:#8CEE4F:#F7CE46><title></gradient></bold>"
+
+  # Every visible row is independently editable.
+  lines:
+    1: "<gradient:#FFD14F:#FFF2A6>★ #1 <player></gradient> <dark_gray>-</dark_gray> <white><value> <unit></white>"
+    2: "<gray>◆ #2 <white><player></white> <dark_gray>-</dark_gray> <value> <unit></gray>"
+    3: "<gold>◆ #3 <white><player></white> <dark_gray>-</dark_gray> <value> <unit></gold>"
+    4: "<dark_gray>#4</dark_gray> <white><player></white> <dark_gray>-</dark_gray> <gradient:#F7CE46:#FFE9A8><value></gradient> <gray><unit></gray>"
+    5: "<dark_gray>#5</dark_gray> <white><player></white> <dark_gray>-</dark_gray> <gradient:#F7CE46:#FFE9A8><value></gradient> <gray><unit></gray>"
+    6: "<dark_gray>#6</dark_gray> <white><player></white> <dark_gray>-</dark_gray> <gradient:#F7CE46:#FFE9A8><value></gradient> <gray><unit></gray>"
+    7: "<dark_gray>#7</dark_gray> <white><player></white> <dark_gray>-</dark_gray> <gradient:#F7CE46:#FFE9A8><value></gradient> <gray><unit></gray>"
+    8: "<dark_gray>#8</dark_gray> <white><player></white> <dark_gray>-</dark_gray> <gradient:#F7CE46:#FFE9A8><value></gradient> <gray><unit></gray>"
+
+  # Every empty row is also independently editable. Defaults match:
+  # #1 --- - ---
+  empty-lines:
+    1: "<dark_gray>#1 --- - ---</dark_gray>"
+    2: "<dark_gray>#2 --- - ---</dark_gray>"
+    3: "<dark_gray>#3 --- - ---</dark_gray>"
+    4: "<dark_gray>#4 --- - ---</dark_gray>"
+    5: "<dark_gray>#5 --- - ---</dark_gray>"
+    6: "<dark_gray>#6 --- - ---</dark_gray>"
+    7: "<dark_gray>#7 --- - ---</dark_gray>"
+    8: "<dark_gray>#8 --- - ---</dark_gray>"
+
+  personal: "<gradient:#4FC3FF:#8CEE4F>Your Rank</gradient> <dark_gray>-</dark_gray> <white>#<self_rank> <self_player></white> <dark_gray>-</dark_gray> <gradient:#F7CE46:#FFE9A8><self_value></gradient> <gray><unit></gray>"
+  personal-unranked: "<gradient:#4FC3FF:#8CEE4F>Your Rank</gradient> <dark_gray>-</dark_gray> <gray>Unranked</gray>"
+
+  # PlaceholderAPI is the primary data source. value-placeholder must resolve
+  # to a number for sorting. display-placeholder is optional and may include a
+  # currency symbol/format. If PAPI is absent/unresolved, internal stats are used.
+  types:
+    mined:
+      title: "Top Miners"
+      unit: "blocks"
+      value-placeholder: "%farmingsim_mined%"
+      display-placeholder: ""
+    farmcoin:
+      title: "Top Farm Coins"
+      unit: "coins"
+      value-placeholder: "%farmingsim_coin%"
+      display-placeholder: "%farmingsim_coin%"
+    money:
+      title: "Top Money"
+      unit: ""
+      value-placeholder: "%farmingsim_balance%"
+      display-placeholder: "%farmingsim_balance%"
+    kills:
+      title: "Top Kills"
+      unit: "kills"
+      value-placeholder: "%farmingsim_kills%"
+      display-placeholder: ""
+    deaths:
+      title: "Top Deaths"
+      unit: "deaths"
+      value-placeholder: "%farmingsim_deaths%"
+      display-placeholder: ""
+    playtime:
+      title: "Top Playtime"
+      unit: ""
+      value-placeholder: "%farmingsim_playtime_seconds%"
+      display-placeholder: ""
+
+data:
+  # Top lists are rebuilt on the global region thread at this cadence.
+  # Every rebuild immediately re-renders the boards, and each board ALSO re-reads
+  # the source on its own timer (content.auto-refresh-ticks), so a playtime or
+  # mined row can never sit still waiting for something else to trigger a push.
+  # Money is debounced separately by leaderboard.money-refresh-cycles.
+  refresh-seconds: 5

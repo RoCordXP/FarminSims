@@ -1,0 +1,267 @@
+name: FarmingSimulator
+version: '${project.version}'
+main: com.farmingsimulator.FarmingSimulator
+api-version: '1.21'
+folia-supported: true
+load: POSTWORLD
+# Optional: when Vault is installed /sell pays real server currency,
+# otherwise it transparently falls back to Farm Coins.
+# FarmingLib must load first — it owns the scheduler, chunk-arrival and
+# task-loop primitives this plugin delegates every heavy operation to.
+depend: [FarmingLib]
+softdepend: [Vault, PlaceholderAPI, WorldGuard]
+prefix: FarmingSimulator
+authors: [FarmingSimulator Team]
+description: Smart perpetual farmland — infinite hydration, auto-harvest & replant, crop-bound fortune hoes. Folia-ready. Supports Minecraft 1.21.x through 26.3.
+website: https://github.com/farmingsimulator
+
+commands:
+  farm:
+    description: Core FarmingSimulator command (create, delete, list, info, reload, help).
+    usage: /farm <create|delete|list|info|reload|help>
+    aliases: [farmsim, fs]
+    permission: farmingsimulator.command.farm
+  farmwand:
+    description: Receive the region selection wand.
+    usage: /farmwand
+    permission: farmingsimulator.admin
+  farmblock:
+    description: Give yourself a smart farm block bound to a crop.
+    usage: /farmblock <crop> [amount]
+    permission: farmingsimulator.admin
+  weaponskill:
+    description: Forge legendary skills onto the weapon in your hand.
+    usage: /weaponskill <add|remove|clear|list> [skill]
+    aliases: [wskill, legendary]
+    permission: farmingsimulator.admin
+  farmweather:
+    description: Control the supernatural weather fronts.
+    usage: /farmweather <start|stop|status> [weather] [seconds]
+    aliases: [fweather]
+    permission: farmingsimulator.admin
+  chestwand:
+    description: Receive a wand that marks chest landing pads.
+    usage: /chestwand <normal|rare|legendary>
+    permission: farmingsimulator.admin
+  chestspawntime:
+    description: Schedule the hours of the day supply chests fall.
+    usage: /chestspawntime <hour> | list | clear | remove <hour>
+    aliases: [chesttime]
+    permission: farmingsimulator.admin
+  chestdropstart:
+    description: Fire the supply drop event immediately.
+    usage: /chestdropstart
+    aliases: [chestdrop]
+    permission: farmingsimulator.admin
+  chestdropend:
+    description: End the supply drop event and clear every landed chest.
+    usage: /chestdropend
+    permission: farmingsimulator.admin
+  chestdrop:
+    description: Manage registered chest landing pads.
+    usage: /chestdrop <delete|list> [id|all]
+    aliases: [chestpad]
+    permission: farmingsimulator.admin
+  farmlb:
+    description: Control the single animated six-category leaderboard.
+    usage: /farmlb <spawn|start|stop|status|delete|list|refresh|help> [id]
+    aliases: [farmleaderboard, leaderboard]
+    permission: farmingsimulator.admin
+  farmpapi:
+    description: List every PlaceholderAPI placeholder this plugin provides.
+    usage: /farmpapi
+    aliases: [fpapi, papi]
+  farmgemutil:
+    description: Socket an Infinite Stone into the item in your main hand.
+    usage: /farmgemutil <add|list|clear> [gem]
+    aliases: [fmgem]
+    permission: farmingsimulator.admin
+  farmallgemutil:
+    description: Forge all five Infinite Stones as one combined skill.
+    usage: /farmallgemutil add
+    aliases: [fmallgem]
+    permission: farmingsimulator.admin
+  farmjailset:
+    description: Set the combat-log and PvP jail spawn point at your location.
+    usage: /farmjailset
+    permission: farmingsimulator.admin
+  farmjail:
+    description: Jail a player for a given duration (blocks commands and movement).
+    usage: /farmjail <name> <duration>
+    permission: farmingsimulator.admin
+  farmunjail:
+    description: Release a jailed player immediately.
+    usage: /farmunjail <name>
+    permission: farmingsimulator.admin
+  pvp:
+    description: Toggle newbie PvP protection on or off while your protection timer is active.
+    usage: /pvp protection <off|on>
+  farmmem:
+    description: Show every registry/cache size and the plugin's heap footprint.
+    usage: /farmmem
+    permission: farmingsimulator.admin
+  cooldown:
+    description: Clear legendary weapon skill cooldowns.
+    usage: /cooldown [player|all|check] [skill]
+    aliases: [cd, skillcd]
+    permission: farmingsimulator.admin
+  unbreak:
+    description: Toggle the build lock for a single world.
+    usage: /unbreak <world> <on|off> | /unbreak list
+    aliases: [worldlock, farmlock]
+    permission: farmingsimulator.admin
+  farmblocksafe:
+    description: Give yourself peace soil — grows crops, but disables PvP on top of it.
+    usage: /farmblocksafe <crop> [amount]
+    aliases: [safefarmblock]
+    permission: farmingsimulator.admin
+  farmtune:
+    description: Bind one or many crop + level pairs to the hoe in your main hand.
+    usage: /farmtune <crop> <level> [<crop> <level> ...] | /farmtune clear
+    permission: farmingsimulator.admin
+  skills:
+    description: Open the Farm Coin skill upgrade terminal.
+    usage: /skills
+    aliases: [farmskills, skilltree]
+    permission: farmingsimulator.skills
+  farmcoin:
+    description: Inspect or manage Farm Coin balances.
+    usage: /farmcoin [balance|give|take|set] <player> <amount>
+    aliases: [farmcoins, fc]
+  daily:
+    description: Open the twelve-month daily gift calendar.
+    usage: /daily
+    aliases: [dailyreward, dailyrewards]
+    permission: farmingsimulator.daily
+  sell:
+    description: Open the crop market, or sell a crop straight from your bag.
+    usage: /sell [crop|all]
+    aliases: [farmsell, market]
+    permission: farmingsimulator.sell
+  farmeregg:
+    description: Receive deployable Farmer Guardian eggs.
+    usage: /farmeregg <level> [amount]
+    permission: farmingsimulator.admin
+  farmerspawnset:
+    description: Register, list or remove Farmer Guardian patrol posts.
+    usage: /farmerspawnset <level> | list | remove <id>
+    aliases: [farmerpost]
+    permission: farmingsimulator.admin
+
+  rebirth:
+    description: Open the rebirth panel (needs level 100).
+    usage: /rebirth
+    permission: farmingsimulator.rebirth
+  setrebirth:
+    description: Set a farmer's rebirth count.
+    usage: /setrebirth <player> <count>
+    permission: farmingsimulator.admin
+  multiplier:
+    description: Set a farmer's PERMANENT multiplier (a rebirth keeps it).
+    usage: /multiplier set <player> <amount>
+    permission: farmingsimulator.admin
+  multiplierunlimit:
+    description: Set a farmer's NON-permanent multiplier (a rebirth wipes it).
+    usage: /multiplierunlimit set <player> <amount>
+    permission: farmingsimulator.admin
+  multicard:
+    description: Give a permanent-multiplier card — right-click it to use.
+    usage: /multicard give <player> [amount]
+    permission: farmingsimulator.admin
+  multiunlimitcard:
+    description: Give a non-permanent multiplier card — right-click it to use.
+    usage: /multiunlimitcard give <player> [amount]
+    permission: farmingsimulator.admin
+
+  petinv:
+    description: Open your pets — equip, sell and lock them.
+    usage: /petinv
+    aliases: [pets, petinventory]
+    permission: farmingsimulator.pets
+  petmachine:
+    description: Fuse five pets of one kind into the next line.
+    usage: /petmachine
+    permission: farmingsimulator.pets
+  petblock:
+    description: Make the block you look at a pet crate.
+    usage: /petblock <set|remove|list> [map1|map2]
+    permission: farmingsimulator.admin
+  petgive:
+    description: Give a pet to a player. Also reachable as /give pet.
+    usage: /petgive <pet> <player> [normal|golden|rainbow]
+    permission: farmingsimulator.admin
+  machineblock:
+    description: Stamp a block with a glow colour; placing it opens the Pet Machine on right-click.
+    usage: /machineblock <glow|list|remove> [color]
+    permission: farmingsimulator.admin
+
+  sellall:
+    description: Sell every shop-listed crop across all unlocked inventory pages.
+    usage: /sellall
+    permission: farmingsimulator.sell
+  pageupgrade:
+    description: Buy another main-inventory page, up to ten.
+    usage: /pageupgrade
+    permission: farmingsimulator.pages
+
+permissions:
+  farmingsimulator.*:
+    description: Grants every FarmingSimulator permission.
+    default: op
+    children:
+      farmingsimulator.admin: true
+      farmingsimulator.harvest: true
+      farmingsimulator.place: true
+      farmingsimulator.command.farm: true
+      farmingsimulator.skills: true
+      farmingsimulator.daily: true
+      farmingsimulator.sell: true
+      farmingsimulator.rebirth: true
+      farmingsimulator.pets: true
+      farmingsimulator.pages: true
+      farmingsimulator.build: true
+      farmingsimulator.pvp.bypass: true
+      farmingsimulator.weaponskill.use: true
+      farm.bypass: true
+  farm.bypass:
+    description: Allows bypassing the map void-boundary guard into empty columns.
+    default: op
+  farmingsimulator.admin:
+    description: Administrative access (region creation, wand, farm blocks, tuning, reload).
+    default: op
+  farmingsimulator.harvest:
+    description: Allows smart-harvesting managed crops.
+    default: true
+  farmingsimulator.place:
+    description: Allows placing smart farm blocks.
+    default: true
+  farmingsimulator.command.farm:
+    description: Allows using the /farm base command.
+    default: true
+  farmingsimulator.skills:
+    description: Allows opening the /skills upgrade terminal.
+    default: true
+  farmingsimulator.daily:
+    description: Allows opening the /daily gift calendar.
+    default: true
+  farmingsimulator.pages:
+    description: Allows buying and using inventory pages.
+    default: true
+  farmingsimulator.sell:
+    description: Allows using the /sell crop market.
+    default: true
+  farmingsimulator.rebirth:
+    description: Allows opening the /rebirth panel.
+    default: true
+  farmingsimulator.pets:
+    description: Allows /petinv, /petmachine and opening pet crates.
+    default: true
+  farmingsimulator.build:
+    description: Bypasses the global build lock — break and place blocks anywhere.
+    default: op
+  farmingsimulator.pvp.bypass:
+    description: Ignores farmland PvP zoning entirely.
+    default: false
+  farmingsimulator.weaponskill.use:
+    description: Allows activating legendary weapon skills by right-clicking.
+    default: true

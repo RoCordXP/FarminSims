@@ -1,0 +1,51 @@
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  FarmingSimulator — Legendary Weapon Skills                        ┃
+# ┃                                                                    ┃
+# ┃  Everything that balances the four skills lives here, kept apart   ┃
+# ┃  from config.yml so tuning combat never means touching farming.    ┃
+# ┃  Delete any key (or this whole file) to restore stock values.      ┃
+# ┃  Apply changes in-game with /farm reload.                          ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Multiplies the damage of EVERY skill at once — the quickest balance dial.
+#   0.5 = half damage server-wide   ·   2.0 = double
+global-power: 1.0
+
+# The space-tear rift drawn on every swing of a legendary weapon. It appears
+# whether you hit a mob, a block or empty air, tinted by the weapon's skill.
+slash-effect: true
+slash-length: 2.0
+
+skills:
+
+  # ⚡ A radiant ring freezes everyone inside while bolts hammer the circle.
+  #    Total burst = damage x (duration-ticks / 10) volleys.
+  god_lightning:
+    cooldown-seconds: 18
+    damage: 7.0          # per volley, one volley every 0.5s
+    radius: 6.0
+    duration-ticks: 60   # 3.0 seconds of storm
+
+  # 🦴 Bone spears erupt from the soil, then home in and slow their victim.
+  bone_eruption:
+    cooldown-seconds: 14
+    damage: 6.0          # per spear
+    radius: 8.0
+    duration-ticks: 50
+    spears: 8            # how many erupt
+
+  # ⚔️ Halved with a single blade; full crossing X-slash with two in hand.
+  twin_fang:
+    cooldown-seconds: 12
+    damage: 6.5          # automatically halved when only one blade carries it
+    radius: 5.5
+    duration-ticks: 30
+
+  # 👻 Wisps rise, orbit, dive at enemies, then return to heal the reaper.
+  soul_harvest:
+    cooldown-seconds: 20
+    damage: 8.0          # per wisp that connects
+    radius: 10.0
+    duration-ticks: 70
+    wisps: 5             # how many souls are summoned
+    heal-per-soul: 1.5   # health restored per fragment carried home
